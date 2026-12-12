@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>好洺餐飲事業有限公司 — 生產管理系統 v2.40.3</title>
+<title>好洺餐飲事業有限公司 — 生產管理系統 v2.40.5</title>
 <style>
 /* ══════════════════════════════════════════════════════
    好洺餐飲 生產管理系統 — Warm Kitchen Theme v1.0
@@ -773,6 +773,10 @@ function _saveToFirebase(){
   }
   var stateClone=JSON.parse(JSON.stringify(state));
   delete stateClone.cloudConfig;
+  /* [R2 2026-12-06] 救援碼與密碼不上雲端：雲端只要拿到匿名登入就讀得到整份資料，
+     救援碼＝萬用鑰匙、密碼雜湊可被反推，兩者只留在本機。雲端載入只覆蓋「雲端有的欄位」，本機值不受影響。 */
+  delete stateClone.recoveryCode;
+  if(Array.isArray(stateClone.users))stateClone.users=stateClone.users.map(function(u){var c=Object.assign({},u);delete c.password;return c});
   // 🛡️ 防護②(最關鍵):目前無核心資料時絕不推送 — 空白狀態永遠不可能覆蓋雲端
   var _hasData=(stateClone.ings&&stateClone.ings.length)||(stateClone.recipes&&stateClone.recipes.length)||(stateClone.customers&&stateClone.customers.length)||(stateClone.internalProducts&&stateClone.internalProducts.length);
   if(!_hasData){console.warn('[防護] 目前無核心資料,暫緩推送以免覆蓋雲端資料');return;}
@@ -6263,7 +6267,17 @@ window.buyPickIng=function(){
     var u=op.getAttribute('data-unit')||'', p=op.getAttribute('data-price')||'';
     var eu=document.getElementById('b-unit'), ep=document.getElementById('b-price');
     if(eu&&u)eu.value=u;                       // 一律帶成該食材的庫存單位
-    if(ep&&!(+ep.value>0)&&+p>0)ep.value=p;    // 單價只在還沒填時帶，不覆蓋使用者輸入
+    /* 🐞 v2.40.4 修正（我自己 v2.40.3 留下的漏洞）：原本寫「單價空白時才帶入」，
+       但改選另一項食材時，欄位裡是「上一項自動帶入的價格」，不是空白 → 不會更新。
+       實測：先選德紐奶油（181 元/磅）再改選米酒 → 單價還是 181，沒注意就存，
+       米酒進價會被回寫成 181 元/毫升（原本 0.02，高 9,050 倍）。
+       改成記住「這個值是不是系統自動帶的」：是 → 換食材時跟著換；
+       使用者自己打過的 → 不動它。 */
+    if(ep){
+      if(!ep.__hmBound){ ep.__hmBound=true; ep.addEventListener('input',function(){ ep.removeAttribute('data-auto'); }); }
+      var isAuto=(ep.getAttribute('data-auto')==='1');
+      if((isAuto||!(+ep.value>0)) && +p>0){ ep.value=p; ep.setAttribute('data-auto','1'); }
+    }
     if(typeof recalcBuyTax==='function')try{recalcBuyTax()}catch(e){}
   }catch(e){}
 };
@@ -10486,6 +10500,10 @@ window.firebaseSave=function(silent){
   if(!initFirebaseSDK()){if(!silent)toast('⛔ Firebase 未設定或初始化失敗','err');return}
   var stateClone=JSON.parse(JSON.stringify(state));
   delete stateClone.cloudConfig;
+  /* [R2 2026-12-06] 救援碼與密碼不上雲端：雲端只要拿到匿名登入就讀得到整份資料，
+     救援碼＝萬用鑰匙、密碼雜湊可被反推，兩者只留在本機。雲端載入只覆蓋「雲端有的欄位」，本機值不受影響。 */
+  delete stateClone.recoveryCode;
+  if(Array.isArray(stateClone.users))stateClone.users=stateClone.users.map(function(u){var c=Object.assign({},u);delete c.password;return c});
   // 🛡️ 防護:手動上傳遇空白資料時攔截(避免誤把空白蓋掉雲端)
   var _hasDataM=(stateClone.ings&&stateClone.ings.length)||(stateClone.recipes&&stateClone.recipes.length)||(stateClone.customers&&stateClone.customers.length)||(stateClone.internalProducts&&stateClone.internalProducts.length);
   if(!_hasDataM){if(silent)return;if(!confirm('⚠️ 目前系統幾乎沒有資料,確定要上傳並「覆蓋」雲端嗎?\n\n若你正要救回資料,請改用「從雲端載入」或「匯入備份」,千萬不要上傳!'))return;}
@@ -10874,7 +10892,7 @@ document.addEventListener('keydown',function(e){
 // ══════════════════════════════════════════════════════
 // 📌 系統版本管理
 // ══════════════════════════════════════════════════════
-var SYSTEM_VERSION='2.40.3';
+var SYSTEM_VERSION='2.40.4';
 var BUILD_NUMBER='20260902-density';
 var VERSION_HISTORY=[
   {ver:'2.0.0',build:'20260423-002',date:'2026-04-23',changes:[
@@ -12228,7 +12246,12 @@ c.status='待核准';addAudit('提交盤點',c.items.length+'項');saveState();c
 /* 🐞 v2.40.0 (🟡B)：原本核准盤點只是把庫存改成實盤數，盤虧金額不會進任何損耗紀錄 ——
    「本月損耗成本」與損耗率都少算盤虧那一塊，而盤虧往往正是最該追的損失。
    盤盈不記損耗（那是帳面短計，不是損失）。 */
-window.approveCount=function(id){
+/* 🐞 v2.40.4 修正（我自己 v2.40.0 留下的副作用）：「盤虧計入損耗」在正常營運後是對的，
+   但用來「建立期初庫存」時會幫倒忙 —— 原本的帳面數字是憑感覺填的，實際一盤多半比較少，
+   那些差額不是真的損耗。實測用你的真實資料模擬：120 項 → 盤虧 53 項 →
+   自動產生 53 筆假損耗、NT$96,421，本月損耗成本從第一天就髒了。
+   改成：有盤虧時先問「這是一般盤點，還是期初建檔？」，期初建檔只調庫存、不記損耗。 */
+window.approveCount=function(id,mode){
 var c=(state.countList||[]).find(function(x){return x.id===id});if(!c)return;
 var __loss=[],__amt=0,__gain=0;
 (c.items||[]).forEach(function(it){
@@ -12239,13 +12262,31 @@ var __loss=[],__amt=0,__gain=0;
     __loss.push({ing:g,qty:q,amt:a,unit:g.unit});__amt+=a}
   else if(d>1e-9){__gain++}
 });
-var __msg='核准後將自動把庫存調整成實盤數。\n\n';
-if(__loss.length){__msg+='盤虧 '+__loss.length+' 項，金額約 '+CUR()+fmt(__amt,0)+'：\n'+
-  __loss.slice(0,6).map(function(x){return '・'+x.ing.name+' 短少 '+fmt(x.qty,2)+' '+x.unit+'（'+CUR()+fmt(x.amt,0)+'）'}).join('\n')+
-  (__loss.length>6?'\n・…等 '+__loss.length+' 項':'')+'\n\n這些盤虧會一併登錄為損耗（類型：盤點差異），\n這樣「本月損耗成本」和損耗率才算得準。\n\n'}
-if(__gain)__msg+='另有 '+__gain+' 項盤盈（實際比帳面多），只調整庫存、不記損耗。\n\n';
-if(!confirm(__msg+'確定核准？'))return;
-if(__loss.length){
+/* 有盤虧、而且還沒選模式 → 先讓使用者選，不要直接記損耗 */
+if(__loss.length&&!mode){
+  modal(mH('📋 核准盤點：這是哪一種盤點？')+
+    '<div class="tip" style="line-height:1.8">盤虧 <b>'+__loss.length+'</b> 項，金額約 <b style="color:#B82525">'+CUR()+fmt(__amt,0)+'</b>'+
+      (__gain?'　／　盤盈 '+__gain+' 項':'')+'<br>'+
+      '<span style="color:#706E68;font-size:0.84rem">'+__loss.slice(0,4).map(function(x){return esc(x.ing.name)+' 短少 '+fmt(x.qty,2)+' '+esc(x.unit)}).join('、')+(__loss.length>4?' …等':'')+'</span></div>'+
+    '<div style="display:grid;gap:10px;margin:12px 0">'+
+      '<button class="btn" style="text-align:left;padding:12px 14px;border:2px solid #0A5A46;background:#F0FAF5;border-radius:8px" onclick="closeModal(true);approveCount(\''+esc(id)+'\',\'opening\')">'+
+        '<div style="font-weight:700;color:#0A5A46">🏁 期初建檔（第一次建立庫存）</div>'+
+        '<div style="font-size:0.82rem;color:#555350;margin-top:3px">只把庫存改成實盤數，<b>差額不記損耗</b>。<br>原本帳面數字是估的、不是真的有東西不見時，選這個。</div></button>'+
+      '<button class="btn" style="text-align:left;padding:12px 14px;border:2px solid #9A6210;background:#FFF6E5;border-radius:8px" onclick="closeModal(true);approveCount(\''+esc(id)+'\',\'normal\')">'+
+        '<div style="font-weight:700;color:#7A4D0B">📋 一般盤點（日常營運）</div>'+
+        '<div style="font-size:0.82rem;color:#555350;margin-top:3px">調整庫存，並把盤虧 '+CUR()+fmt(__amt,0)+' <b>登錄為損耗</b>（類型：盤點差異）。<br>系統已經正常進貨、生產扣料一段時間後，選這個。</div></button>'+
+    '</div>'+
+    '<div class="save-btns"><button class="btn btn-outline" onclick="closeModal()">取消</button></div>');
+  return;
+}
+var __isOpening=(mode==='opening');
+/* 沒有盤虧（或已經在上一步選好模式）→ 照常確認 */
+if(!mode){
+  var __msg='核准後將自動把庫存調整成實盤數。\n\n';
+  if(__gain)__msg+='共 '+__gain+' 項盤盈（實際比帳面多），只調整庫存、不記損耗。\n\n';
+  if(!confirm(__msg+'確定核准？'))return;
+}
+if(__loss.length&&!__isOpening){
   if(!state.waste)state.waste=[];
   __loss.forEach(function(x){state.waste.push({id:'W'+Date.now()+'_'+String(x.ing.id||''),name:x.ing.name,ingId:x.ing.id,
     date:c.date||toDay(),incoming:0,lossQty:+x.qty.toFixed(4),unit:x.unit,type:'count_diff',reason:'盤點差異',
@@ -12254,7 +12295,13 @@ if(__loss.length){
   c.wasteLogged=__loss.length;c.wasteAmt=Math.round(__amt*100)/100;
 }
 c.items.forEach(function(it){if(it.actQty===null)return;var ing=state.ings.find(function(i){return i.id===it.id});if(ing){ing.stock=it.actQty;ing.updatedAt=toDay()}});
-c.status='已完成';addAudit('核准盤點','庫存已調整');saveState();renderPage();toast('✅ 盤點已核准，庫存已調整')};
+if(__isOpening){c.isOpening=true;c.openingDiffAmt=Math.round(__amt*100)/100}
+c.status='已完成';
+addAudit(__isOpening?'核准期初盤點':'核准盤點',
+  __isOpening?('期初建檔，庫存已調整（帳面與實際差額 '+CUR()+fmt(__amt,0)+'，不記損耗）')
+             :('庫存已調整'+(__loss.length?'，盤虧 '+__loss.length+' 項共 '+CUR()+fmt(__amt,0)+' 已記入損耗':'')));
+saveState();renderPage();
+toast(__isOpening?'✅ 期初庫存已建立（差額不記損耗）':(__loss.length?'✅ 盤點已核准，盤虧 '+CUR()+fmt(__amt,0)+' 已記入損耗':'✅ 盤點已核准，庫存已調整'))};
 
 window.viewCount=function(id){var c=(state.countList||[]).find(function(x){return x.id===id});if(!c)return;
 if(c.status==='盤點中'){openCountEdit(id);return}
@@ -16945,6 +16992,45 @@ window.toggleIngBox=function(){
 console.log('✅ v2.40.0 補丁⑧⑨：配方明細加總 + 批號領用說明');
 })();
 /*PATCH-2403-END*/
+
+/*PATCH-2404-START*/
+(function(){
+'use strict';
+if(window.__HM_PATCH_2404)return; window.__HM_PATCH_2404=true;
+/* 🐞 v2.40.4：10 個刪除功能裡有 6 個完全不留稽核紀錄 —— 刪了什麼、誰刪的、什麼時候刪的都查不到。
+   實際發生過：你的進貨紀錄從 10 筆變成 0 筆，稽核裡找不到任何線索。
+   其中「刪除帳號」不留紀錄在資安上尤其嚴重。
+   這裡在不改動原本刪除邏輯的前提下，補上「刪除前先記下內容、刪除後確認真的不見了才寫稽核」。
+   使用者在確認視窗按取消 → 東西還在 → 不會誤記。
+   ⚠️ 注意：這只補「紀錄」，沒有改變「刪除進貨不會回沖庫存」這件事 —— 那需要另外決定。 */
+var DEL=[
+  ['delBuy','buyLog',function(x){return (x.date||'')+' '+(x.ingName||x.itemName||'')+' '+(x.qty||'')+(x.unit||'')+' '+(typeof CUR==='function'?CUR():'NT$')+(x.total||0)}],
+  ['delSup','sups',function(x){return (x.id||'')+' '+(x.name||'')}],
+  ['delUser','users',function(x){return (x.username||x.account||x.id||'')+'（'+(x.name||'')+'／'+(x.role||'')+'）'}],
+  ['delContract','contracts',function(x){return (x.id||'')+' '+(x.name||x.title||x.supplier||'')}],
+  ['delInternalProduct','internalProducts',function(x){return (x.id||'')+' '+(x.name||'')}],
+  ['delOrderLog','orderLog',function(x){return (x.date||'')+' '+(x.store||x.sheet||'')}]
+];
+DEL.forEach(function(d){
+  var fn=d[0], key=d[1], desc=d[2], orig=window[fn];
+  if(typeof orig!=='function')return;
+  window[fn]=function(id){
+    var before=null;
+    try{ before=(state[key]||[]).find(function(x){return x&&x.id===id})||null; }catch(e){}
+    var r=orig.apply(this,arguments);
+    try{
+      var still=(state[key]||[]).some(function(x){return x&&x.id===id});
+      if(before&&!still&&typeof addAudit==='function'){
+        addAudit('刪除'+({buyLog:'進貨',sups:'供應商',users:'帳號',contracts:'合約',internalProducts:'轉售品項',orderLog:'叫貨紀錄'}[key]||key), desc(before), {deleted:before});
+        if(typeof saveState==='function')saveState();
+      }
+    }catch(e){}
+    return r;
+  };
+});
+console.log('✅ v2.40.4 補丁：6 個刪除功能補上稽核紀錄');
+})();
+/*PATCH-2404-END*/
 
 </script>
 </body>
