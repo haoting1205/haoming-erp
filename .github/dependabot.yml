@@ -1,0 +1,20 @@
+# 每月檢查測試工具有沒有新版本；新版本要放滿 7 天才會提出更新，
+# 避開剛被植入惡意程式、還沒被發現的版本。只會開 PR，不會自動合併。
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /tests
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    # 這兩個必須和 index.html 用的版本一致，不自動更新
+    ignore:
+      - dependency-name: xlsx
+      - dependency-name: exceljs
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7

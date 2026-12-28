@@ -1,0 +1,11 @@
+# 金鑰外洩掃描設定（Gitleaks）
+# ⚠️ 不要在下面加 paths（檔名條件）：實測會讓整個檔案都不掃，外洩了也不會報警。
+title = "haoming-erp"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Firebase 網頁設定值：本來就會隨網頁公開，權限由 Firestore 規則控管"
+regexTarget = "match"
+regexes = ['''AIzaSy[0-9A-Za-z_-]+JzQ''']

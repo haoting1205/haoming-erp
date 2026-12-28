@@ -1,0 +1,68 @@
+# 每次上傳新版本時自動執行：
+#   1. 黃金測試案例 G-01～G-16（改 A 有沒有壞 B）
+#   2. 金鑰外洩掃描
+# 只讀取程式碼，不使用任何密碼，也不連正式資料庫。
+name: 自動檢查
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  golden-tests:
+    name: 黃金測試案例
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tests
+    steps:
+      # 第三方動作一律鎖定到完整版本碼，避免版本標籤被人調包
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        if: failure()
+        with:
+          name: 測試報告
+          path: tests/playwright-report
+          retention-days: 7
+
+  secret-scan:
+    name: 金鑰外洩掃描
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: stable
+          cache: false
+      # 由官方原始碼編譯；Go 會自動核對內容沒被竄改
+      - run: go install github.com/zricethezav/gitleaks/v8@v8.30.1
+      - name: 先確認掃描器真的抓得到（放一把隨機假金鑰試）
+        run: |
+          mkdir "$RUNNER_TEMP/selftest"
+          cp index.html "$RUNNER_TEMP/selftest/index.html"
+          printf 'const k="AIza%s"\n' "$(openssl rand -hex 40 | sha512sum | base64 -w0 | tr -dc 'A-Za-z0-9' | head -c 35)" >> "$RUNNER_TEMP/selftest/index.html"
+          if "$(go env GOPATH)/bin/gitleaks" dir "$RUNNER_TEMP/selftest" --config .gitleaks.toml --redact=100; then
+            echo "::error::掃描器沒抓到假金鑰，設定有問題"; exit 1
+          fi
+      - name: 掃描專案檔案
+        run: '"$(go env GOPATH)/bin/gitleaks" dir . --config .gitleaks.toml --redact=100 --verbose'
