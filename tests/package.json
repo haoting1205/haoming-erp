@@ -1,0 +1,11 @@
+{
+  "name": "haoming-erp-tests",
+  "private": true,
+  "description": "生產管理系統自動測試（不會隨網站載入，也不連正式資料庫）",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "exceljs": "4.4.0",
+    "xlsx": "0.18.5"
+  }
+}
