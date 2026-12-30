@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>好洺餐飲事業有限公司 — 生產管理系統 v2.40.5</title>
+<title>好洺餐飲事業有限公司 — 生產管理系統 v2.40.7</title>
 <style>
 /* ══════════════════════════════════════════════════════
    好洺餐飲 生產管理系統 — Warm Kitchen Theme v1.0
@@ -9809,6 +9809,8 @@ function _doLoginCommonFlow(un,pw,role,name){
     if(memory.username||memory.password){localStorage.setItem('hm_login_memory',JSON.stringify(memory))}
     else{localStorage.removeItem('hm_login_memory')}
   }catch(e){}
+  /* [R8] 這台裝置這次開機還沒從雲端載入過主資料（新電腦／新瀏覽器／清過瀏覽器資料）→ 登入後立刻補載 */
+  try{if(!window._cloudLoadOk&&typeof window._erpLoadFromCloud==='function')window._erpLoadFromCloud()}catch(e){}
   saveState();
   var overlay=document.getElementById('login-overlay');
   if(overlay)overlay.remove();
@@ -10462,7 +10464,8 @@ function initFirebaseSDK(){
         _fbDb.collection('erp').doc('state').onSnapshot(function(doc){
           if(!doc.exists)return;
           if(doc.metadata&&doc.metadata.hasPendingWrites)return; // 自己寫的略過
-          if(!(doc.metadata&&doc.metadata.fromCache)){window._cloudLoaded=true;window._cloudLoadOk=true;} // 🛡️ 收到伺服器快照=雲端確實已載入
+          /* [R8 2026-12-13] 不可在這裡把「雲端已載入」打開：這個監聽只合併新訂單，主資料並沒有載入。
+             新電腦登入時它會先回應，導致內建範例資料被推上雲端蓋掉正式資料。旗標只由真正載入主資料的流程設定。 */
           /* 🔀 別的裝置把資料推上雲端了 → 我畫面上的可能已是舊的 */
           try{
             /* 🐞 v2.40.2：原本比對 device 名稱，但推送時用 ||'主系統'、比對時用 ||''，
@@ -10892,7 +10895,7 @@ document.addEventListener('keydown',function(e){
 // ══════════════════════════════════════════════════════
 // 📌 系統版本管理
 // ══════════════════════════════════════════════════════
-var SYSTEM_VERSION='2.40.4';
+var SYSTEM_VERSION='2.40.7';
 var BUILD_NUMBER='20260902-density';
 var VERSION_HISTORY=[
   {ver:'2.0.0',build:'20260423-002',date:'2026-04-23',changes:[
@@ -14504,18 +14507,9 @@ document.addEventListener('DOMContentLoaded',()=>{
     else{toast('⛔ 權限不足，請聯繫管理員','err')}
   };
   
-  // 🆕 強制登入:沒有登入就顯示登入畫面
-  if(!state.currentUser){
-    setTimeout(function(){showLoginScreen()},100);
-    return;  // 跳過後續 Firebase 載入,登入後才載
-  }
-  // 🆕 示範模式視覺標示
-  if(state.currentUser&&state.currentUser.role==='示範訪客'){
-    setTimeout(function(){applyDemoModeBadge()},500);
-  }
-  
-  // Firebase 優先載入
-(function loadFromFirestore(){
+/* [R8 2026-12-13] 雲端主資料載入抽成具名函式：新電腦／新瀏覽器第一次登入時，開機流程會因為「還沒登入」而跳過雲端載入，
+   登入後必須補載一次，否則畫面上是內建範例資料，而且會被當成正式資料推上雲端（還原演練發現）。 */
+window._erpLoadFromCloud=function loadFromFirestore(){
   if(!initFirebaseSDK()){console.log('Firestore not ready, using localStorage');return}
   // 🐞 規則要求登入：先等匿名登入完成，否則這個 get() 會被 PERMISSION_DENIED 擋掉
   window.afterFbAuth(function(){
@@ -14553,7 +14547,19 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(!window._cloudDeniedNotice(e,'讀取 erp/state'))console.log('Firestore load failed, using localStorage:',e);
   });
   });
-})();
+};
+  // 🆕 強制登入:沒有登入就顯示登入畫面
+  if(!state.currentUser){
+    setTimeout(function(){showLoginScreen()},100);
+    return;  // 跳過後續 Firebase 載入,登入後才載
+  }
+  // 🆕 示範模式視覺標示
+  if(state.currentUser&&state.currentUser.role==='示範訪客'){
+    setTimeout(function(){applyDemoModeBadge()},500);
+  }
+  
+  // Firebase 優先載入
+window._erpLoadFromCloud();
 // 🆕 即使 Firestore 沒成功,也試一次 (用 localStorage 模式下,Firebase 仍可能能連)
 setTimeout(function(){if(typeof window.syncHRAccountsCache==='function')window.syncHRAccountsCache()},2000);
 /* 🛡️ 保險:10秒後解除死鎖，但「不」把 _cloudLoadOk 設為 true —
