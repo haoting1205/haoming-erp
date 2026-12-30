@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>好洺餐飲事業有限公司 — 生產管理系統 v2.40.7</title>
+<title>好洺餐飲事業有限公司 — 生產管理系統 v2.40.8</title>
 <style>
 /* ══════════════════════════════════════════════════════
    好洺餐飲 生產管理系統 — Warm Kitchen Theme v1.0
@@ -318,6 +318,9 @@ function _erpHash(p){
    兩份驗證邏輯不一致是最難查的那種錯，這裡統一委派給同一支。salt 依契約是帳號名稱。 */
 function _erpVerify(plain,stored,acct){
   if(!stored)return false;
+  /* [v2.40.8] 出廠預設密碼曾寫在公開原始碼中，等同人人都知道 → 不論存成雜湊或明文，一律不接受。
+     舊電腦的本機資料若還留著它，也會在這裡被擋下。 */
+  if(_erpHash(String(plain||''))===_ERP_RETIRED_PW_HASH)return false;
   if(String(stored).indexOf('hm2$')===0&&typeof window.verifyPass==='function')return window.verifyPass(plain,stored,acct||'');
   if(String(stored).indexOf('hm$')!==0)return plain===stored;   // 舊明文相容
   return _erpHash(plain)===stored;
@@ -327,11 +330,13 @@ function _erpRandPw(){
   for(var i=0;i<10;i++)s+=C.charAt(Math.floor(Math.random()*C.length));
   return s+'1a';   // 確保含英數
 }
-/* ★ 管理員種子：單一真實來源。原本 7 處各自寫死 admin123，
- *   改一處不會全改（v3.38 死碼清理曾踩過同類問題）。 */
-var ERP_DEFAULT_PW='admin123';
+/* ★ 管理員種子：單一真實來源。
+   [v2.40.8 🔴A] 不再附帶任何預設密碼。原本的出廠密碼寫在公開原始碼裡，任何人用一個全新的瀏覽器
+   就能以老闆身分登入。沒有密碼的帳號一律登不進去（_erpVerify 遇到空密碼回傳 false）；
+   老闆請用人資系統的帳號登入，登入後要用本機 admin 再到「👤 帳號」設定密碼。 */
+var _ERP_RETIRED_PW_HASH='hm$g10hvh$8';   // 已停用的出廠密碼，只用來拒絕
 function _erpAdminSeed(){
-  return {id:'U001',username:'admin',password:_erpHash(ERP_DEFAULT_PW),
+  return {id:'U001',username:'admin',password:'',
           role:'老闆',name:'管理員',active:true,mustChange:true};
 }
 function _erpDemoSeed(){
@@ -5231,6 +5236,7 @@ window.pushBuyToFinance=function(buyRec){
     createdAt:new Date().toISOString()
   };
 
+  if(window._isDemoMode)return;   /* [v2.40.8] 示範資料不可進正式帳 */
   if(typeof firebase!=='undefined'&&firebase.firestore){
     try{
       var db=firebase.firestore();
@@ -9755,7 +9761,28 @@ function showLoginScreen(){
   },100);
 }
 
-window.doLogin=function(){
+/* [v2.40.8] 全新的瀏覽器還沒有人資帳號快取，過去只有內建 admin 登得進去。
+   現在本機比對不到時，向雲端要一次最新的人資帳號再比對。
+   用獨立的 Firebase 連線，用完就關：不啟動訂單監聽、不碰主資料，登入成功前也不把帳號清單存進瀏覽器。 */
+window._fetchHrAccountsForLogin=function(){
+  var app=null;
+  var work=Promise.resolve().then(function(){
+    var c=state.cloudConfig||{};
+    app=firebase.initializeApp({apiKey:c.fbApiKey,authDomain:c.fbAuthDomain||'',projectId:c.fbProjectId,appId:c.fbAppId||''},'hm-login');
+    return app.auth().signInAnonymously();
+  }).then(function(){
+    return app.firestore().collection('prod_hrdata').doc('accounts').get({source:'server'});
+  }).then(function(doc){
+    var list=(doc.exists&&(doc.data()||{}).userAccounts)||[];
+    if(!list.length)throw new Error('empty');
+    return list;
+  });
+  var limit=new Promise(function(_,no){setTimeout(function(){no(new Error('timeout'))},12000)});
+  var close=function(){try{if(app)app.delete().catch(function(){})}catch(e){}};
+  return Promise.race([work,limit]).then(function(l){close();return l},function(e){close();throw e});
+};
+window.doLogin=function(_freshHr){
+  if(window._loginChecking&&!Array.isArray(_freshHr))return;   // 正在向雲端確認，擋掉重複按
   var un=(document.getElementById('login-user')||{}).value||'';
   var pw=(document.getElementById('login-pass')||{}).value||'';
   var errEl=document.getElementById('login-err');
@@ -9764,7 +9791,7 @@ window.doLogin=function(){
   // 🆕 階段二:優先查 HR accounts (共用人資系統帳號)
   var hrUser=null;
   try{
-    var cache=JSON.parse(localStorage.getItem('hm_hr_accounts_cache')||'{}');
+    var cache=Array.isArray(_freshHr)?{accounts:_freshHr}:JSON.parse(localStorage.getItem('hm_hr_accounts_cache')||'{}');
     if(cache.accounts&&Array.isArray(cache.accounts)){
       hrUser=cache.accounts.find(function(a){return a.user===un&&window.verifyPass(pw,a.pass,a.user)});
     }
@@ -9792,6 +9819,16 @@ window.doLogin=function(){
   
   // 回退:查 ERP 自有 state.users (admin/demo 等內建帳號)
   var user=(state.users||[]).find(function(u){return u.username===un&&_erpVerify(pw,u.password,u.username)&&u.active});
+  if(!user&&!Array.isArray(_freshHr)){
+    window._loginChecking=true;
+    if(errEl){errEl.style.color='#706E68';errEl.textContent='正在向人資系統確認帳號…';errEl.style.display='block'}
+    var _done=function(){window._loginChecking=false;if(errEl)errEl.style.color='#B82525'};
+    window._fetchHrAccountsForLogin().then(function(list){_done();window.doLogin(list)},function(e){
+      _done();console.warn('[登入] 無法取得人資帳號：',(e&&(e.code||e.message))||e);
+      if(errEl)errEl.textContent='帳號或密碼不符，而且目前連不到人資系統確認最新帳號。請檢查網路後再試一次';
+    });
+    return;
+  }
   if(!user){if(errEl){errEl.textContent='帳號或密碼錯誤，或帳號已停用';errEl.style.display='block'}return}
   state.currentUser={id:user.id,username:user.username,name:user.name,role:user.role};
   if(user.role==='示範訪客')enterDemoMode();
@@ -9822,9 +9859,9 @@ function _doLoginCommonFlow(un,pw,role,name){
   /* 強制變更預設密碼：mustChange 或仍在用出廠預設者，登入後立即提示 */
   try{
     var _cu=(state.users||[]).find(function(u){return u.username===un});
-    if(_cu&&role!=='示範訪客'&&(_cu.mustChange||_erpVerify(ERP_DEFAULT_PW,_cu.password))){
+    if(_cu&&role!=='示範訪客'&&_cu.mustChange&&!(state.currentUser||{}).hrAccount){
       setTimeout(function(){
-        alert('⚠ 你目前使用系統預設密碼\n\n為保護公司資料，請立即變更密碼。');
+        alert('⚠ 你目前使用臨時密碼\n\n為保護公司資料，請立即變更密碼。');
         if(typeof openUserModal==='function'&&_cu.id)openUserModal(_cu.id);
       },800);
     }
@@ -10196,7 +10233,7 @@ window.doSecurityReset=function(){
   if(metaTax&&taxId!==metaTax){if(errEl){errEl.textContent='❌ 統一編號不正確';errEl.style.display='block'}return}
   if(!metaTax&&compName!==metaComp){if(errEl){errEl.textContent='❌ 公司名稱不正確';errEl.style.display='block'}return}
   if(metaTax&&compName!==metaComp){if(errEl){errEl.textContent='❌ 公司名稱不正確';errEl.style.display='block'}return}
-  /* 資安：原本固定重設為 admin123 —— 任何知道公司名稱的人都能取得已知密碼。
+  /* 資安：原本固定重設為出廠密碼 —— 任何知道公司名稱的人都能取得已知密碼。
      改為產生一次性隨機密碼，僅顯示一次，且登入後強制變更。 */
   var _np=_erpRandPw();
   var admin=(state.users||[]).find(function(u){return u.username==='admin'});
@@ -10211,7 +10248,7 @@ window.showEmergencyReset=function(){
   var overlay=document.getElementById('login-overlay');
   if(!overlay)return;
   overlay.querySelector('div').innerHTML=
-    '<div style="text-align:center;margin-bottom:20px"><div style="font-size:1.5rem;margin-bottom:8px">⚠️</div><div style="font-size:1.1rem;font-weight:700;color:#B82525">緊急重設</div><div style="font-size:0.84rem;color:#706E68;margin-top:6px">此操作將清除登入鎖定，管理員密碼重設為 admin123<br>所有 ERP 資料（食材、配方、庫存等）<b>完全保留</b></div></div>'+
+    '<div style="text-align:center;margin-bottom:20px"><div style="font-size:1.5rem;margin-bottom:8px">⚠️</div><div style="font-size:1.1rem;font-weight:700;color:#B82525">緊急重設</div><div style="font-size:0.84rem;color:#706E68;margin-top:6px">此操作將清除登入鎖定，管理員密碼會改成一組新的隨機密碼<br>所有 ERP 資料（食材、配方、庫存等）<b>完全保留</b></div></div>'+
     '<div style="background:#FDE8E8;border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:0.84rem;color:#8C1A1A;line-height:1.6">請輸入「<b>確認重設</b>」四個字來確認操作</div>'+
     '<div style="margin-bottom:14px"><input id="em-confirm" type="text" placeholder="請輸入「確認重設」" style="width:100%;border:1.5px solid #C8C6BE;border-radius:8px;padding:10px 14px;font-size:0.95rem;font-family:inherit;outline:none;box-sizing:border-box"></div>'+
     '<button onclick="doEmergencyReset()" style="width:100%;background:#B82525;color:#fff;border:none;border-radius:8px;padding:12px;font-size:1rem;font-weight:700;cursor:pointer;font-family:inherit;margin-bottom:10px">執行緊急重設</button>'+
@@ -10426,12 +10463,15 @@ window.toggleCloudKey=function(){
 // Firebase SDK 初始化
 var _fbApp=null;var _fbDb=null;
 function initFirebaseSDK(){
+  /* [v2.40.8 🔴A] 示範模式的帳密公開寫在登入畫面上，所以完全不連雲端 —— 否則會把正式資料載進示範畫面。 */
+  if(window._isDemoMode||(state.currentUser&&state.currentUser.role==='示範訪客'))return false;
   if(_fbDb)return true;
   var cfg=state.cloudConfig;
   if(!cfg||!cfg.fbApiKey||!cfg.fbProjectId)return false;
   try{
     var fbConfig={apiKey:cfg.fbApiKey,authDomain:cfg.fbAuthDomain||'',projectId:cfg.fbProjectId,storageBucket:cfg.fbStorageBucket||'',messagingSenderId:cfg.fbMessagingSenderId||'',appId:cfg.fbAppId||''};
-    if(!firebase.apps.length){_fbApp=firebase.initializeApp(fbConfig)}else{_fbApp=firebase.apps[0]}
+    /* [v2.40.8] 只認主連線；登入時的臨時連線（hm-login）不能被當成主連線 */
+    _fbApp=firebase.apps.filter(function(a){return a.name==='[DEFAULT]'})[0]||firebase.initializeApp(fbConfig);
     _fbDb=firebase.firestore();
     // 🔐 匿名驗證:為 Firestore 規則收緊做準備(Console 未開啟 Anonymous 前會靜默失敗,不影響現行功能)
     /* 🐞 規則收緊成「必須登入」之後，這裡變成關鍵：
@@ -10895,7 +10935,7 @@ document.addEventListener('keydown',function(e){
 // ══════════════════════════════════════════════════════
 // 📌 系統版本管理
 // ══════════════════════════════════════════════════════
-var SYSTEM_VERSION='2.40.7';
+var SYSTEM_VERSION='2.40.8';
 var BUILD_NUMBER='20260902-density';
 var VERSION_HISTORY=[
   {ver:'2.0.0',build:'20260423-002',date:'2026-04-23',changes:[
