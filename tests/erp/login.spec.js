@@ -48,7 +48,7 @@ test('L-04 密碼錯誤被拒，也不把帳號清單留在瀏覽器', async ({ 
 test('L-05 連不到雲端：說明原因，不會卡住', async ({ page }) => {
   await fakeCloud(page, { offline: true }); await open(page);
   await login(page, 'boss1', 'Boss-pass-1');
-  await expect(err(page)).toContainText('連不到人資系統');
+  await expect(err(page)).toContainText('無法連線至人資系統');
   expect(await who(page)).toBeFalsy();
   expect(await page.evaluate(() => window._loginChecking)).toBe(false);
 });
