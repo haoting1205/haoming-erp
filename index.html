@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>好洺餐飲事業有限公司 — 生產管理系統 v2.40.8</title>
+<title>好洺餐飲事業有限公司 — 生產管理系統 v2.40.9</title>
 <style>
 /* ══════════════════════════════════════════════════════
    好洺餐飲 生產管理系統 — Warm Kitchen Theme v1.0
@@ -241,7 +241,7 @@ body{font-family:var(--font);font-size:1rem;background:var(--bg);color:var(--g80
 <div id="topbar">
   <div id="topbar-row1">
     <div class="logo" style="cursor:pointer" onclick="showVersionInfo()"><span class="logo-dot"></span><span>好洺餐飲事業有限公司 生產管理系統</span><span style="font-size:0.65rem;color:rgba(255,255,255,.4);margin-left:6px;font-weight:400">v2.24.0</span></div>
-    <div style="display:flex;align-items:center;gap:6px"><button id="undo-btn" onclick="doUndo()" title="上一步 (Ctrl+Z)" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:0.88rem;font-family:inherit;transition:.2s;opacity:.35">↩️ 上一步</button><button id="redo-btn" onclick="doRedo()" title="下一步 (Ctrl+Y)" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:0.88rem;font-family:inherit;transition:.2s;opacity:.35">↪️ 下一步</button><span id="undo-count" style="font-size:0.72rem;color:rgba(255,255,255,.4);min-width:32px;text-align:center"></span><button id="cloud-backup-btn" onclick="cloudBackup(true)" title="點擊上傳備份到 Google Drive (首次需 Google 登入授權)" style="background:#1455A0;color:#fff;border:none;border-radius:6px;padding:4px 12px;cursor:pointer;font-size:0.86rem;font-weight:700;font-family:inherit;transition:.2s">📥 雲端備份</button><div id="topbar-right"></div></div>
+    <div style="display:flex;align-items:center;gap:6px"><button id="undo-btn" onclick="doUndo()" title="上一步 (Ctrl+Z)" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:0.88rem;font-family:inherit;transition:.2s;opacity:.35">↩️ 上一步</button><button id="redo-btn" onclick="doRedo()" title="下一步 (Ctrl+Y)" style="background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:0.88rem;font-family:inherit;transition:.2s;opacity:.35">↪️ 下一步</button><span id="undo-count" style="font-size:0.72rem;color:rgba(255,255,255,.4);min-width:32px;text-align:center"></span><button id="cloud-backup-btn" onclick="obTopBackup()" title="備份到 OneDrive 資料夾" style="background:#1455A0;color:#fff;border:none;border-radius:6px;padding:4px 12px;cursor:pointer;font-size:0.86rem;font-weight:700;font-family:inherit;transition:.2s;display:none">☁️ 備份</button><div id="topbar-right"></div></div>
   </div>
   <div id="topbar-row2"><div id="nav-bar"><button data-cp="dash" class="nav-btn active" onclick="goPage('dash')">📊 儀表板</button><button data-cp="po" class="nav-btn" onclick="goPage('po')">📋 採購單</button><button data-cp="buy" class="nav-btn" onclick="goPage('buy')">🛍️ 進貨記錄</button><button data-cp="order" class="nav-btn" onclick="goPage('order')">📋 叫/出貨表</button><button data-cp="batch" class="nav-btn" onclick="goPage('batch')">📅 效期管理</button><span class="nav-divider">│</span><button data-cp="ing" class="nav-btn" onclick="goPage('ing')">🥬 食材庫存</button><button data-cp="recipe" class="nav-btn" onclick="goPage('recipe')">📋 配方卡</button><button data-cp="prod" class="nav-btn" onclick="goPage('prod')">🏭 生產扣料</button><button data-cp="label" class="nav-btn" onclick="goPage('label')">🏷️ 標籤</button><button data-cp="store-inv" class="nav-btn" onclick="goPage('store-inv')">🏬 門市庫存</button><button data-cp="transfer" class="nav-btn" onclick="goPage('transfer')">🔄 調撥</button><button data-cp="count" class="nav-btn" onclick="goPage('count')">📋 盤點</button><span class="nav-divider">│</span><button data-cp="menu" class="nav-btn" onclick="goPage('menu')">🍽️ 菜單成本</button><button data-cp="sales" class="nav-btn" onclick="goPage('sales')">🛒 銷售</button><button data-cp="customer" class="nav-btn" onclick="goPage('customer')">👥 客戶</button><button data-cp="internal" class="nav-btn" onclick="goPage('internal')">🏭→🏪 轉售</button><button data-cp="wo" class="nav-btn" onclick="goPage('wo')">📝 工單</button><span class="nav-divider">│</span><button data-cp="ar" class="nav-btn" onclick="goPage('ar')">💰 應收帳款</button><button data-cp="ap" class="nav-btn" onclick="goPage('ap')">💳 應付帳款</button><button data-cp="tax" class="nav-btn" onclick="goPage('tax')">🧾 稅務</button><button data-cp="rtn" class="nav-btn" onclick="goPage('rtn')">↩️ 退貨</button><button data-cp="cost-analysis" class="nav-btn" onclick="goPage('cost-analysis')">📈 成本分析</button><button data-cp="kitchen-cost" class="nav-btn" onclick="goPage('kitchen-cost')">⚙️ 中央廚房成本</button><button data-cp="profit" class="nav-btn" onclick="goPage('profit')">💰 毛利分析</button><button data-cp="budget" class="nav-btn" onclick="goPage('budget')">💹 預算/KPI</button><span class="nav-divider">│</span><button data-cp="waste" class="nav-btn" onclick="goPage('waste')">♻️ 損耗管理</button><button data-cp="allergen" class="nav-btn" onclick="goPage('allergen')">⚠️ 過敏原</button><button data-cp="qc" class="nav-btn" onclick="goPage('qc')">🔍 品管</button><button data-cp="trace" class="nav-btn" onclick="goPage('trace')">🔄 追溯</button><button data-cp="schedule" class="nav-btn" onclick="goPage('schedule')">📅 排程</button><button data-cp="equip" class="nav-btn" onclick="goPage('equip')">🔧 設備</button><button data-cp="asset" class="nav-btn" onclick="goPage('asset')">🏗️ 資產</button><span class="nav-divider">│</span><button data-cp="sup" class="nav-btn" onclick="goPage('sup')">🏪 供應商</button><button data-cp="contract" class="nav-btn" onclick="goPage('contract')">📄 合約</button><button data-cp="alert-center" class="nav-btn" onclick="goPage('alert-center')">🔔 警示</button><button data-cp="users" class="nav-btn" onclick="goPage('users')">👤 帳號</button><button data-cp="cloud" class="nav-btn" onclick="goPage('cloud')">☁️ 雲端</button><button data-cp="ref" class="nav-btn" onclick="goPage('ref')">⚙️ 設定</button></div></div>
 </div>
@@ -6904,10 +6904,10 @@ var ab=(state.meta&&state.meta.autoBackup)||{enabled:false};
 var lastDate=localStorage.getItem('hm_erp_lastBackupDate')||'';
 var lastTxt=lastDate?'最後備份:'+lastDate:'尚未備份';
 var bkCard=dv({cls:'card',style:'background:linear-gradient(135deg,#dbeafe,#eff6ff);border:1px solid #93c5fd'});
-bkCard.innerHTML='<div class="card-title" style="color:#1455A0">☁️ Google Drive 自動備份</div>'+
+bkCard.innerHTML='<div class="card-title" style="color:#1455A0">Google Drive 備份（即將停用）</div>'+
   '<div style="font-size:0.86rem;color:#1455A0;margin-bottom:10px;line-height:1.6">'+
-  '系統每天會自動上傳備份到您的 Google Drive (每天 1 次,不重複)。<br>'+
-  '<b>首次使用</b>:會跳出 Google 登入授權畫面,授權後系統會記住,之後全自動。<br>'+
+  '主要備份已改為 <b>OneDrive 資料夾</b>。OneDrive 連續 7 天都有新備份後,會移除這項功能。<br>'+
+  '在那之前請保持啟用,作為第二份備份 (每天 1 次)。<br>'+
   '<b>檔案位置</b>:Google Drive 根目錄,檔名「好洺ERP_備份_YYYYMMDD.json」<br>'+
   '<small style="color:#666">※ 備份檔包含所有業務資料、設定、操作紀錄</small>'+
   '</div>'+
@@ -6917,7 +6917,7 @@ bkCard.innerHTML='<div class="card-title" style="color:#1455A0">☁️ Google Dr
       '啟用每日自動備份'+
     '</label>'+
     '<button class="btn btn-sm btn-primary" onclick="saveAutoBackupSettings()" style="background:#1455A0">💾 儲存設定</button>'+
-    '<button class="btn btn-sm" onclick="cloudBackup(true)" style="background:#0A5A46;color:#fff">☁️ 立即雲端備份</button>'+
+    '<button class="btn btn-sm" onclick="cloudBackup(true)" style="background:#0A5A46;color:#fff">立即上傳到 Google Drive</button>'+
     '<button class="btn btn-sm btn-outline" onclick="exportBackup()">📥 下載本機備份檔</button>'+
   '</div>'+
   '<div style="font-size:0.78rem;color:#1455A0;margin-top:8px;font-weight:600">'+lastTxt+'</div>';
@@ -6971,7 +6971,7 @@ permCard.appendChild(dv({style:'font-size:0.82rem;color:#706E68;margin-top:6px'}
 /* ── OneDrive 資料夾備份設定 ── */
 (function(){
   var obCard=dv({cls:'card'});
-  obCard.appendChild(dv({cls:'card-title'},'☁️ OneDrive 資料夾備份'));
+  obCard.appendChild(dv({cls:'card-title'},'☁️ OneDrive 備份（主要備份）'));
   var nm=localStorage.getItem('hm_ob_name')||'';
   var last=localStorage.getItem('hm_ob_last')||'';
   var used=0; try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);used+=(k.length+(localStorage.getItem(k)||'').length)*2}}catch(e){}
@@ -6979,7 +6979,9 @@ permCard.appendChild(dv({style:'font-size:0.82rem;color:#706E68;margin-top:6px'}
   obCard.appendChild(dv({style:'font-size:0.86rem;color:#555350;line-height:1.8;margin-bottom:10px'},
     (nm? '目前資料夾：'+esc(nm) : '⚠ 尚未設定備份資料夾')
     + (last? '　｜　最後備份：'+new Date(last).toLocaleString('zh-TW') : '')
+    + '　｜　近 7 天已備份 '+obDays().filter(function(x){return (Date.now()-new Date(x+'T00:00:00').getTime())<7*86400000}).length+' 天'
     ));
+  if(obWarn())obCard.appendChild(dv({style:'font-size:0.88rem;color:#8C1A1A;font-weight:700;margin-bottom:10px'},'⚠ '+obWarn()));
   obCard.appendChild(dv({style:'background:'+(used>8388608?'#FDE8E8':'#F3F4F0')+';border-radius:8px;padding:10px 12px;font-size:0.82rem;color:'+(used>8388608?'#8C1A1A':'#706E68')+';line-height:1.7;margin-bottom:12px'},
     '本機儲存用量：'+usedMB+' MB / 約 10 MB（本網域五套系統共用）'
     + (used>8388608? '　⚠ 已接近上限，資料可能寫不進去，請務必設定資料夾備份' : '')
@@ -6995,9 +6997,9 @@ permCard.appendChild(dv({style:'font-size:0.82rem;color:#706E68;margin-top:6px'}
   }));
   obCard.appendChild(row);
   obCard.appendChild(dv({style:'font-size:0.8rem;color:#A8A6A0;margin-top:10px;line-height:1.7'},
-    '① 點「設定備份資料夾」，選擇 OneDrive 底下任一資料夾（建議另建「系統備份」子資料夾）'
-    +'　② 之後每 30 分鐘自動寫入一份，OneDrive 會自動同步上雲'
-    +'　③ 瀏覽器安全機制：每次重開分頁後首次寫入需按一下確認，同一階段內不再詢問'));
+    '① 點「設定備份資料夾」，選擇 OneDrive 的「ERP／ERP系統資料備份」資料夾'
+    +'　② 每天第一次開系統會自動備份，之後每 30 分鐘更新當天那一份'
+    +'　③ 瀏覽器重開後可能要再同意一次，畫面下方會提醒；沒有按就不會備份　④ 備份檔不含密碼與救援碼，可用下方「匯入備份」還原'));
   if(!window.obSupported||!obSupported()){
     obCard.appendChild(dv({style:'margin-top:8px;padding:9px 11px;background:#FDE8E8;border-radius:8px;font-size:0.82rem;color:#8C1A1A'},'⚠ 此瀏覽器不支援資料夾備份，請改用 Chrome 或 Edge'));
   }
@@ -7204,32 +7206,8 @@ window.cloudBackup=function(isManual){
   });
 };
 
-// 更新工具列「雲端備份」按鈕狀態
-window._gdUpdateBtn=function(){
-  var btn=document.getElementById('cloud-backup-btn');
-  if(!btn)return;
-  
-  var last=window._gdLastBackup();
-  var today=window._gdToday();
-  
-  if(last===today){
-    btn.innerHTML='✅ 已備份';
-    btn.style.background='#0A5A46';
-    btn.style.color='#fff';
-    btn.title='今日已自動備份至 Google Drive';
-  }else if(last){
-    var lastShort=last.substring(5);
-    btn.innerHTML='📥 備份('+lastShort+')';
-    btn.style.background='#1455A0';
-    btn.style.color='#fff';
-    btn.title='上次備份:'+last+' (今日尚未備份)';
-  }else{
-    btn.innerHTML='📥 雲端備份';
-    btn.style.background='#1455A0';
-    btn.style.color='#fff';
-    btn.title='點擊上傳備份到 Google Drive (首次需 Google 登入授權)';
-  }
-};
+// [v2.40.9] 工具列按鈕改為顯示 OneDrive 備份狀態（obUpdateBtn）
+window._gdUpdateBtn=function(){if(window.obUpdateBtn)window.obUpdateBtn()};
 
 // 自動備份檢查 (啟動 5 秒後)
 window._gdAutoCheck=function(){
@@ -7262,7 +7240,31 @@ setTimeout(function(){
 
 // 舊函式保留向後相容 (不再執行)
 window.checkMonthlyBackup=function(){};
-function importBackup(e){const file=e.target.files?.[0];if(!file)return;const reader=new FileReader();reader.onload=ev=>{try{const d=JSON.parse(ev.target.result);if(!d.ings)throw new Error();if(!confirm('確定匯入？目前資料將被覆蓋'))return;Object.assign(state,d);saveState();renderPage();toast('✅ 備份已匯入')}catch{alert('❌ 無效的備份檔案')}};reader.readAsText(file);e.target.value=''}
+/* [v2.40.9] 匯入備份：同時認得「匯出備份」的格式，以及 OneDrive 資料夾備份、本機自動備份的外層格式 {ts,data}。
+   過去 OneDrive 的備份檔會被判成無效檔案，等於有備份卻還原不了。 */
+function importBackup(e){
+  const file=e.target.files?.[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{try{
+    const raw=JSON.parse(ev.target.result);
+    const wrapped=!raw.ings&&!!raw.data;
+    const d=wrapped?raw.data:raw;
+    if(!Array.isArray(d.ings)||(wrapped&&raw.sys&&raw.sys!=='生管ERP'))throw new Error();
+    if(wrapped&&!d.ings.length){alert('❌ 這份備份沒有食材資料，已停止匯入');return}
+    if(!confirm('確定匯入？目前資料將被覆蓋'+(wrapped?'\n\n備份時間：'+(raw.ts?new Date(raw.ts).toLocaleString('zh-TW'):'未標示')+'\n'+obCountText(obCounts(d)):'')))return;
+    if(wrapped){
+      /* 備份檔不含密碼與救援碼：保留這台現有的；登入身分與雲端設定也不跟著檔案換掉 */
+      const pw={};(state.users||[]).forEach(u=>{if(u.password)pw[u.username]=u.password});
+      ['currentUser','cloudConfig','page','_saveToken'].forEach(k=>{delete d[k]});
+      if(!d.recoveryCode)delete d.recoveryCode;
+      if(Array.isArray(d.users))d.users.forEach(u=>{if(!u.password&&pw[u.username])u.password=pw[u.username]});
+    }
+    Object.assign(state,d);
+    if(wrapped&&typeof window.runMigrations==='function')window.runMigrations();
+    saveState();renderPage();toast('✅ 備份已匯入');
+  }catch{alert('❌ 無效的備份檔案')}};
+  reader.readAsText(file);e.target.value='';
+}
 function clearAllData(){if(!confirm('⚠️ 確定清除所有資料？'))return;if(!confirm('再次確認？'))return;localStorage.removeItem(COST_KEY);location.reload()}
 </script>
 <script>
@@ -8136,6 +8138,7 @@ window.obPickDir=async function(){
     var dir=await window.showDirectoryPicker({mode:'readwrite'});
     await _obPut(dir);
     localStorage.setItem('hm_ob_name',dir.name);
+    localStorage.removeItem('hm_ob_err');
     addAudit('設定備份資料夾',dir.name);
     alert('✅ 已設定備份資料夾：'+dir.name+'\n\n之後自動備份會直接寫入此資料夾。\n若這是 OneDrive 底下的資料夾，檔案會自動同步上雲。');
     if(typeof renderPage==='function')renderPage();
@@ -8155,19 +8158,125 @@ window.obWrite=async function(name,text,silent){
     var fh=await dir.getFileHandle(name,{create:true});
     var w=await fh.createWritable();
     await w.write(text); await w.close();
-    localStorage.setItem('hm_ob_last',new Date().toISOString());
+    /* [v2.40.9] 寫完讀回來逐字比對，相同才算成功 */
+    var back=await (await (await dir.getFileHandle(name)).getFile()).text();
+    if(back!==text) return {ok:false,reason:'寫入後讀回的內容不一致'};
     return {ok:true,name:name};
-  }catch(e){ return {ok:false,reason:e.name+': '+e.message}; }
+  }catch(e){ return {ok:false,reason:e.name==='NotFoundError'?'找不到備份資料夾，可能已被移動或刪除，請重新設定':e.name+': '+e.message}; }
 };
 
+/* ═══ [v2.40.9] OneDrive 為主要備份 ═══ */
+var OB_COUNT_KEYS=[['ings','食材'],['recipes','配方'],['prodLog','生產紀錄'],['custOrders','客戶訂單'],['internalOrders','轉售訂單'],['buyLog','進貨'],['sups','供應商'],['customers','客戶']];
+window.obCounts=function(d){var c={};OB_COUNT_KEYS.forEach(function(k){c[k[0]]=Array.isArray(d[k[0]])?d[k[0]].length:0});return c};
+window.obCountText=function(c){return OB_COUNT_KEYS.map(function(k){return k[1]+' '+(c[k[0]]||0)+' 筆'}).join('、')};
+/* 備份內容：寫明系統、版本、時間、格式與筆數；拿掉密碼、救援碼、登入身分 */
+window.obPayload=function(now){
+  var d=Object.assign({},state);
+  delete d.recoveryCode;delete d.currentUser;
+  if(Array.isArray(d.users))d.users=d.users.map(function(u){var c=Object.assign({},u);delete c.password;return c});
+  return JSON.stringify({sys:'生管ERP',fmt:2,ver:window.SYSTEM_VERSION||'',ts:now.toISOString(),counts:obCounts(d),data:d});
+};
+function _obDay(d){var p=function(x){return String(x).padStart(2,'0')};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
+window.obAllowed=function(){
+  var u=state.currentUser;
+  if(!u||window._isDemoMode||u.role==='示範訪客')return false;
+  var a=(typeof window.getAllowedModules==='function')?window.getAllowedModules(u.role):[];
+  return (a||[]).indexOf('cloud')>=0;
+};
+/* 不能備份的原因；空字串＝可以備份。避免用範例資料或空資料蓋掉好的備份 */
+window.obBlocked=function(){
+  if(!state.currentUser)return '請先登入';
+  if(window._isDemoMode||state.currentUser.role==='示範訪客')return '示範模式不備份';
+  if(!window._cloudLoadOk)return '尚未讀到雲端的最新資料，請確認網路後重新整理';
+  if(!(state.ings||[]).length)return '食材資料是 0 筆，已停止備份，以免蓋掉舊備份';
+  return '';
+};
+window.obDays=function(){try{return JSON.parse(localStorage.getItem('hm_ob_days')||'[]')}catch(e){return[]}};
+window.obRun=async function(name,silent){
+  var now=new Date();
+  var why=obBlocked();
+  var r=why?{ok:false,reason:why}:await obWrite(name,obPayload(now),silent);
+  if(r.ok){
+    localStorage.setItem('hm_ob_last',now.toISOString());
+    localStorage.removeItem('hm_ob_err');
+    var ds=obDays(),t=_obDay(now);if(ds.indexOf(t)<0)ds.push(t);
+    localStorage.setItem('hm_ob_days',JSON.stringify(ds.slice(-60)));
+    window._obBarHide=false;
+  }else if(!why||!silent)localStorage.setItem('hm_ob_err',r.reason);
+  obUpdateBtn();
+  return r;
+};
+window.obAutoName=function(d){return '生管ERP_備份_'+_obDay(d).replace(/-/g,'')+'.json'};
 window.obBackupNow=async function(){
   var n=new Date(), p=function(x){return String(x).padStart(2,'0')};
-  var fn='生管ERP_備份_'+n.getFullYear()+p(n.getMonth()+1)+p(n.getDate())+'_'+p(n.getHours())+p(n.getMinutes())+'.json';
-  var r=await obWrite(fn, JSON.stringify({ts:n.toISOString(),sys:'生管ERP',ver:(window.SYSTEM_VERSION||''),data:state}));
-  if(r.ok){addAudit('備份到資料夾',fn);alert('✅ 已備份\n\n檔名：'+fn)}
+  var fn=obAutoName(n).replace('.json','_'+p(n.getHours())+p(n.getMinutes())+'.json');
+  var r=await obRun(fn,false);
+  if(r.ok){addAudit('備份到資料夾',fn);alert('✅ 已備份，並已讀回核對\n\n檔名：'+fn+'\n'+obCountText(obCounts(state)))}
   else alert('❌ 備份失敗：'+r.reason);
   if(typeof renderPage==='function')renderPage();
 };
+/* 工具列按鈕與警示列共用：沒設定過就先選資料夾，再備份 */
+window.obTopBackup=async function(){
+  if(!obSupported()){alert('此瀏覽器不支援資料夾備份\n\n請使用 Chrome 或 Edge');return}
+  if(!await _obGet()){await obPickDir();if(!await _obGet())return}
+  await obBackupNow();
+};
+/* 警示原因；空字串＝正常（24 小時內有成功備份） */
+window.obWarn=function(){
+  if(!obAllowed())return '';
+  if(!obSupported())return '此裝置無法做 OneDrive 備份，請用電腦的 Chrome 或 Edge';
+  if(window._cloudLoadOk&&!(state.ings||[]).length)return obBlocked();
+  if(!localStorage.getItem('hm_ob_name'))return '這台電腦尚未設定 OneDrive 備份資料夾';
+  var last=localStorage.getItem('hm_ob_last'),err=localStorage.getItem('hm_ob_err');
+  if(err)return '最近一次 OneDrive 備份失敗：'+err;
+  if(!last||Date.now()-new Date(last).getTime()>86400000)return '已超過 24 小時沒有新的 OneDrive 備份';
+  return '';
+};
+window.obUpdateBtn=function(){
+  var b=document.getElementById('cloud-backup-btn'),bar=document.getElementById('ob-bar');
+  var ok=obAllowed(),warn=obWarn();
+  if(b){
+    b.style.display=ok?'':'none';
+    b.textContent=warn?'⚠️ 未備份':'✅ 已備份';
+    b.style.background=warn?'#B82525':'#0A5A46';
+    var last=localStorage.getItem('hm_ob_last');
+    b.title=(warn||'OneDrive 備份正常')+(last?'｜最後備份：'+new Date(last).toLocaleString('zh-TW'):'');
+  }
+  if(!warn||window._obBarHide||!obSupported()){   /* 手機不支援，只在按鈕顯示，不用警示列打擾 */
+    if(bar)bar.remove();return}
+  if(!bar){
+    bar=document.createElement('div');bar.id='ob-bar';
+    bar.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99990;background:#8C1A1A;color:#fff;padding:10px 16px;font-size:0.9rem;text-align:center;line-height:1.6';
+    var t=document.createElement('span');t.id='ob-bar-txt';bar.appendChild(t);
+    var css='margin-left:12px;border:none;border-radius:6px;min-height:40px;padding:6px 14px;cursor:pointer;font-weight:700;font-family:inherit;';
+    var go=document.createElement('button');go.textContent='立即備份';go.style.cssText=css+'background:#fff;color:#8C1A1A';go.onclick=function(){obTopBackup()};bar.appendChild(go);
+    var x=document.createElement('button');x.textContent='稍後';x.style.cssText=css+'background:rgba(255,255,255,.2);color:#fff';x.onclick=function(){window._obBarHide=true;obUpdateBtn()};bar.appendChild(x);
+    document.body.appendChild(bar);
+  }
+  document.getElementById('ob-bar-txt').textContent='⚠️ '+warn;
+};
+/* 每天第一次開系統就自動備份一份，不必等 30 分鐘；失敗時 10 分鐘後再試 */
+window._obTryAt=0;
+window.obTick=async function(){
+  try{
+    if(obAllowed()&&obSupported()&&!obBlocked()&&Date.now()>=window._obTryAt){
+      var last=localStorage.getItem('hm_ob_last');
+      if(!last||_obDay(new Date(last))!==_obDay(new Date())){
+        window._obTryAt=Date.now()+600000;
+        if(await _obGet())await obAuto();
+      }
+    }
+  }catch(e){console.warn('[備份]',e)}
+  obUpdateBtn();
+};
+window.obAuto=async function(){
+  var r=await obRun(obAutoName(new Date()),true);
+  /* 瀏覽器要求重新同意寫入：這不是故障，改以「需要按一下」提醒 */
+  if(!r.ok)localStorage.setItem('hm_ob_err',r.reason==='需手動確認權限'?'瀏覽器需要你重新同意，請按「立即備份」':r.reason);
+  obUpdateBtn();
+  return r;
+};
+setTimeout(function(){obTick();setInterval(obTick,60000)},8000);
 
 var _autoBackupTimer=null;
 /* ★ 配額治理（v2.25.0）
@@ -8205,20 +8314,15 @@ function _bakSafeSet(key,val){
 }
 function scheduleAutoBackup(){clearInterval(_autoBackupTimer);_autoBackupTimer=setInterval(function(){
 try{
+  if(window._isDemoMode)return;        /* [v2.40.9] 示範資料不可混進備份 */
   var now=new Date();var key='hm_autobackup_'+toDay();
   var _bakHasData=(state.ings&&state.ings.length)||(state.recipes&&state.recipes.length)||(state.customers&&state.customers.length)||(state.internalProducts&&state.internalProducts.length);
   if(!_bakHasData)return;
   var payload=JSON.stringify({ts:now.toISOString(),data:state});
   _bakPrune(OB_KEEP_LOCAL);            /* 先清再寫，避免寫入時才爆 */
   _bakSafeSet(key,payload);
-  /* 主力備份：寫入 OneDrive 資料夾（靜默模式，無權限時不打擾使用者） */
-  try{
-    if(window.obWrite){
-      var p=function(x){return String(x).padStart(2,'0')};
-      var fn='生管ERP_備份_'+now.getFullYear()+p(now.getMonth()+1)+p(now.getDate())+'.json';
-      obWrite(fn,payload,true);
-    }
-  }catch(e){}
+  /* 主力備份：寫入 OneDrive 資料夾（失敗會顯示在工具列與警示列） */
+  if(obAllowed()&&!obBlocked()&&localStorage.getItem('hm_ob_name'))obAuto();
 }catch(e){}},1800000)}
 scheduleAutoBackup();
 // ═══ 🔄 自動版本檢查 v2:每60分鐘比對線上版(file://或離線靜默) ═══
@@ -9876,6 +9980,7 @@ function _doLoginCommonFlow(un,pw,role,name){
     }
   }catch(e){}
   toast(role==='示範訪客'?'📍 已進入示範模式 (虛構資料,可自由試用)':'✅ 歡迎，'+name);
+  setTimeout(function(){if(window.obTick)obTick()},6000);   /* [v2.40.9] 登入並讀到雲端後，補今天的備份 */
   // 登入後在背景同步 HR accounts cache
   if(role!=='示範訪客')setTimeout(syncHRAccountsCache,1000);
 }
@@ -10935,7 +11040,7 @@ document.addEventListener('keydown',function(e){
 // ══════════════════════════════════════════════════════
 // 📌 系統版本管理
 // ══════════════════════════════════════════════════════
-var SYSTEM_VERSION='2.40.8';
+var SYSTEM_VERSION='2.40.9';
 var BUILD_NUMBER='20260902-density';
 var VERSION_HISTORY=[
   {ver:'2.0.0',build:'20260423-002',date:'2026-04-23',changes:[
@@ -16863,7 +16968,7 @@ if(typeof _sp==='function'){ window.setPage=function(p){
   return _sp.apply(this,arguments);
 } }
 /* 整庫匯出/匯入/清空原本完全沒有權限檢查，員工身分也能把整份資料帶走。 */
-['encryptedExport','exportBackup','clearAllData','importBackup','encryptedImport','restoreAutoBackup','downloadAutoBackup'].forEach(function(fn){
+['obTopBackup','obBackupNow','obPickDir','encryptedExport','exportBackup','clearAllData','importBackup','encryptedImport','restoreAutoBackup','downloadAutoBackup'].forEach(function(fn){
   var o=window[fn]; if(typeof o!=='function')return;
   window[fn]=function(){
     var u=(typeof state!=='undefined')?state.currentUser:null;
