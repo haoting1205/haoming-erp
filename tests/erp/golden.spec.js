@@ -20,7 +20,7 @@ test('G-02 生產扣料：做 2 倍，原料扣對、成品入庫', async ({ pag
   await openErp(page);
   await page.evaluate(() => openProdModal());
   await page.fill('#pd-mult', '2');
-  await page.getByRole('button', { name: '✔ 儲存' }).click();
+  await page.getByRole('button', { name: '儲存' }).click();
   expect(await stock(page, '測試肉')).toBeCloseTo(9, 6); // 10 − 0.5×2
   expect(await stock(page, '測試粉')).toBeCloseTo(800, 6); // 1000 − 100×2
   expect(await stock(page, '測試袋')).toBeCloseTo(80, 6); // 100 − 10×2
@@ -35,7 +35,7 @@ test('G-03 進貨：以公克進貨，庫存與單價換成公斤', async ({ pag
   await page.fill('#b-qty', '5000');
   await page.fill('#b-unit', 'g');
   await page.fill('#b-price', '0.12');
-  await page.getByRole('button', { name: '✔ 儲存' }).click();
+  await page.getByRole('button', { name: '儲存' }).click();
   expect(await stock(page, '測試肉')).toBeCloseTo(15, 6); // 10 + 5
   expect((await get(page, 'ings'))[0].price).toBeCloseTo(120, 6); // 0.12元/g = 120元/公斤
   expect(await get(page, 'buyLog')).toHaveLength(1);
@@ -145,7 +145,7 @@ test('G-11 同時操作：另一分頁先存，後存的人會被提醒且不蓋
   page.dialogs.length = 0;
   await page.evaluate(() => { state.ings.find((i) => i.name === '測試肉').stock = 1; saveState(); });
   await page.waitForTimeout(600);
-  expect(page.dialogs.join()).toContain('在別的地方被改過');
+  expect(page.dialogs.join()).toContain('已於其他裝置或分頁修改');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('hm_cost_v3')).ings.find((i) => i.name === '測試肉').stock);
   expect(saved).toBe(77);
 });

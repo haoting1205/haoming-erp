@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>好洺餐飲事業有限公司 — 生產管理系統 v2.40.9</title>
+<title>好洺餐飲事業有限公司 — 生產管理系統 v2.41.0</title>
 <style>
 /* ══════════════════════════════════════════════════════
    好洺餐飲 生產管理系統 — Warm Kitchen Theme v1.0
@@ -236,6 +236,280 @@ body{font-family:var(--font);font-size:1rem;background:var(--bg);color:var(--g80
 </style>
 <!-- 🆕 Google Identity Services (Google Drive 自動備份用) -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400..700&display=swap">
+<!-- [v2.41.0] 共用畫面規則 UI_RULES 1.0：外觀樣式（開始） -->
+<style>/* 好洺餐飲共用畫面：生管系統外觀層 v0.1（UI_RULES.md 1.0、haoming-ui.css 1.0；側邊選單與表格沿用人資 haoming-desktop.css v0.1） */
+@media screen{
+:root{--ink:#f1f0ec;--sub:#c3c2bd;--y:#f2b21f;--paper:#f1efe8;--line:#dcd8cc;--pk:#24252a;--ps:#5f5a4e;--side:216px;--bar:64px;--fs:15px;
+--key:linear-gradient(180deg,#4b4e56,#3b3e45);--keysh:inset 0 1px 0 #666a73,0 1px 1px rgba(20,18,14,.35),0 4px 7px rgba(20,18,14,.18);--yel:linear-gradient(180deg,#ffcf4d,#f2b21f 60%,#dd9c0c);
+--pri:#2b5a34;--pri-d:#24252a;--pri-l:#e6e3d8;--pri-bg:#e6e3d8;--amber:#24252a;--amber-d:#24252a;--amber-l:#ffe7a6;--teal:#24252a;--teal-d:#24252a;--teal-l:#e6e3d8;--g50:#eae7dc;--g100:#e6e3d8;--g200:#dcd8cc;--g300:#5f5a4e;--g400:#5f5a4e;--g500:#4c483e;--g600:#24252a;--g700:#24252a;--g800:#24252a;--red:#a63a12;--red-l:#e6e3d8;--red-d:#a63a12;--blue:#24505f;--blue-l:#e6e3d8;--card:#f1efe8;--bg:#36383e;--font:'Chiron GoRound TC','PingFang TC','Noto Sans TC','Microsoft JhengHei',sans-serif}
+html{font-size:17px!important;background:#25272b}
+body{font-family:var(--font)!important;font-size:17px;line-height:1.5;letter-spacing:normal;color:var(--ink);background:linear-gradient(180deg,#36383e,#25272b) fixed!important;overflow-x:clip}
+body *{font-family:inherit!important;letter-spacing:normal!important}
+*{scrollbar-width:thin!important;scrollbar-color:#6a6e77 transparent!important}
+:focus-visible{outline:3px solid #ffd765!important;outline-offset:2px}
+.card :focus-visible,#modal-ov :focus-visible{outline-color:#24252a!important}
+button,select,input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]):not([type=color]):not([type=range]){min-height:44px}
+button{min-width:44px;touch-action:manipulation}
+input[type=checkbox],input[type=radio]{accent-color:#3b3e45;width:22px!important;height:22px!important;min-width:22px}
+/* 頁首 */
+#topbar{background:#36383e!important;color:var(--ink);box-shadow:0 1px 0 #17181b!important;z-index:999}
+#topbar-row1{height:var(--bar);padding:0 20px!important;gap:12px;border:0!important}
+.logo{font-size:22px!important;gap:10px!important}.logo-dot{display:none}
+.logo .hm-sys{font-size:18px;font-weight:500;color:var(--sub)}.logo .hm-ver{font-size:var(--fs)!important;color:var(--sub)!important;font-weight:400!important;margin:0!important}
+.hm-tag{font-size:var(--fs);font-weight:700;color:#24252a;background:#ffe7a6;border-radius:6px;padding:2px 8px}
+#topbar-row1 button{background:var(--key)!important;color:var(--ink)!important;border:0!important;border-radius:10px!important;box-shadow:var(--keysh);font-size:16px!important;font-weight:500!important;min-height:44px;padding:6px 14px!important}
+#undo-btn,#redo-btn{opacity:1!important}#undo-btn.hm-off,#redo-btn.hm-off{color:#aeb0b4!important;box-shadow:none!important;background:#3b3e45!important}
+#undo-count{font-size:15px!important;color:var(--sub)!important;min-width:38px!important}
+#topbar-right{display:flex;align-items:center;gap:10px;font-size:16px!important;color:var(--sub)!important;margin:0!important;padding-left:6px!important}
+#topbar-right span{opacity:1!important}#topbar-right>span:first-child{background:none!important;border:0!important;padding:10px 0!important;margin:0!important;font-size:16px!important;color:var(--sub)!important;font-weight:500!important}
+#topbar-right>span>span:first-child[style*="6px"]{width:11px!important;height:11px!important;box-shadow:0 0 0 2px #1b1c20!important}
+#hm-tools{display:none}
+/* 選單 */
+#nav-bar .nav-btn{transform:none!important;transition:none!important;font-size:18px!important;font-weight:500!important;letter-spacing:normal;white-space:nowrap}
+#nav-bar .nav-divider{display:none}
+.hm-gh{display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+@media(min-width:1101px){
+ body:not(.hm-login){padding-left:var(--side)}#topbar{margin-left:calc(-1*var(--side))}
+ #topbar-row2{position:fixed!important;left:0;top:var(--bar);bottom:0;width:var(--side);background:#17181b;padding:0!important;display:block!important;overflow:hidden auto}
+ #nav-bar{display:flex!important;flex-direction:column;flex-wrap:nowrap!important;gap:0!important;padding:8px 0 24px!important}
+ #nav-bar .nav-btn{min-height:46px;padding:0 20px 0 28px!important;text-align:left;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:#c9c7c1!important;flex:0 0 auto}
+ #nav-bar .nav-btn:hover{color:#fff!important}
+ #nav-bar .nav-btn.active{color:#fff!important;font-weight:700!important;background:#2a2c31!important;box-shadow:inset 4px 0 0 var(--y)!important}
+ .hm-gh{min-height:46px!important;padding:0 16px!important;margin-top:4px;border:0;background:none;color:#c9c7c1;font-size:16px;text-align:left}
+ .hm-gh::after{content:'';width:8px;height:8px;border:solid #c9c7c1;border-width:0 2px 2px 0;transform:rotate(45deg);margin-right:4px}
+ .hm-gh[aria-expanded=false]::after{transform:rotate(-45deg)}
+ #nav-bar.hm-g .hm-shut{display:none!important}
+ #hm-bottom{display:none!important}
+}
+.hm-view{display:flex;gap:4px;background:#25272b;border-radius:12px;padding:4px;margin:6px 12px 6px}
+.hm-view button{flex:1;border:0;background:none;color:var(--ink);font-size:16px;border-radius:9px;min-height:44px;cursor:pointer}
+.hm-view button[aria-pressed=true]{background:#3b3e45;font-weight:700;box-shadow:inset 0 -4px 0 var(--y)}
+#nav-bar:not(.hm-g) .hm-gh{display:none!important}
+/* 內容 */
+#cost-content{padding:0 24px 32px!important;max-width:1440px}
+#hm-lcd{max-width:1440px;margin:0 auto;padding:18px 24px 0}
+.hm-lcd{background:linear-gradient(180deg,#d3d5c9,#dfe1d6);color:#1f211d;border-radius:12px;box-shadow:inset 0 3px 8px rgba(20,26,20,.42),inset 0 0 0 1px rgba(20,26,20,.28),0 1px 0 #666a73;padding:13px 18px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;font-size:17px}
+.hm-lcd .st{font-size:34px;line-height:1.25;font-weight:500;margin:2px 0}.hm-lcd svg{display:block;max-width:100%}.hm-lcd .leds{display:flex;gap:4px 22px;flex-wrap:wrap}
+.hm-lcd .led{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--y);box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 0 0 2px #1b1c20;margin-right:9px}.hm-lcd .led.bad{background:#ff7a4a}.hm-lcd .led.ok{background:#63d08c}
+.page-title{font-size:24px!important;color:var(--ink)!important;line-height:1.3}
+.card,.metric{background:var(--paper)!important;color:var(--pk);border:0!important;border-radius:4px!important;box-shadow:0 1px 3px rgba(20,18,14,.32)!important;transform:none!important}
+.card-title{font-size:20px!important;color:var(--pk)!important;border-bottom:1px solid var(--line)!important;margin-bottom:12px}
+.metric{text-align:left!important;padding:14px 18px!important}.metric-label{font-size:16px!important;color:var(--ps)!important;margin:0 0 2px!important}.metric-val{font-size:26px!important;color:var(--pk);line-height:1.3!important;overflow-wrap:anywhere}.metric>div:last-child:not(.metric-val){font-size:16px!important;color:var(--ps)!important}
+/* 按鍵 */
+.btn,#cost-content button:not(.btn):not(.hm-plain),#modal-ov button:not(.btn){background:var(--key)!important;color:var(--ink)!important;border:0!important;border-radius:10px!important;box-shadow:var(--keysh)!important;font-size:16px!important;font-weight:500!important;min-height:44px!important;padding:8px 16px!important;transition:none!important;opacity:1;line-height:1.3}
+.btn:active{transform:translateY(1px)!important}
+.btn.hm-main{background:var(--yel)!important;color:#2a1d00!important;font-weight:700!important;font-size:18px!important;min-height:52px!important;padding:8px 22px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 1px rgba(20,18,14,.4),0 4px 7px rgba(20,18,14,.25)!important}
+.card .btn-danger,#modal-ov .btn-danger,.btn.hm-del,#cost-content button.hm-del,#modal-ov button.hm-del{background:transparent!important;color:#a63a12!important;box-shadow:inset 0 0 0 2px #a63a12!important}
+.btn[disabled],button[disabled]{opacity:1!important;color:#c3c2bd!important;box-shadow:none!important;cursor:not-allowed}
+.hm-seg{display:flex!important;gap:4px!important;background:#1c1e21;border-radius:14px;padding:5px;flex-wrap:wrap}
+.hm-seg .btn{background:transparent!important;box-shadow:none!important;min-height:46px!important}
+.hm-seg .btn.hm-on{background:#3b3e45!important;font-weight:700!important;box-shadow:inset 0 -4px 0 var(--y)!important}
+/* 標籤：燈號加文字 */
+.badge{background:none!important;color:var(--pk)!important;padding:0!important;border-radius:0!important;font-size:var(--fs)!important;font-weight:500!important;gap:8px;white-space:nowrap}
+.badge-green::before,.badge-red::before,.badge-warn::before{content:'';flex:0 0 11px;width:11px;height:11px;border-radius:50%;background:#63d08c;box-shadow:0 0 0 2px #1b1c20;margin-left:2px}
+.badge-red::before{background:#ff7a4a}.badge-warn::before{background:#f2b21f}
+/* 表格 */
+.tbl{font-size:var(--fs)!important;color:var(--pk)}
+.tbl th{background:#36383e!important;color:var(--ink)!important;font-size:var(--fs)!important;font-weight:500!important;border:0!important;padding:10px 12px!important;white-space:nowrap}
+.tbl td{padding:10px 12px!important;border-bottom:1px solid var(--line)!important;color:var(--pk)}
+.tbl tbody tr:nth-child(even){background:#eae7dc}.tbl tbody tr:hover,.tbl tbody tr:nth-child(even):hover{background:#e0dccf}
+.tbl td .btn{padding:6px 12px!important;margin:2px 0}
+.tbl td[style*="monospace"]{white-space:nowrap}
+.tbl td .btn,.tbl td .badge,.tbl td.hm-nw{white-space:nowrap}.tbl td.hm-act,.tbl td.hm-act>div{white-space:normal!important;flex-wrap:wrap}
+.btn.hm-pick{box-shadow:inset 0 -4px 0 var(--y),var(--keysh)!important;font-weight:700!important}#modal-ov .btn,#modal-ov button{white-space:nowrap;flex-shrink:0}#modal-ov .modal-title b{min-width:0}#modal-ov input[style*="width"]:not([type=checkbox]):not([type=radio]){min-width:84px}
+/* 表單 */
+.card input:not([type=checkbox]):not([type=radio]):not([type=file]),.card select,.card textarea,#modal-ov input:not([type=checkbox]):not([type=radio]):not([type=file]),#modal-ov select,#modal-ov textarea{border:1px solid #8a8577!important;border-radius:8px!important;background:#fbfaf6!important;color:var(--pk)!important;font-size:17px!important;padding:8px 12px!important;height:auto!important}
+.card input[disabled],#modal-ov input[disabled],#modal-ov input[readonly]{background:#e6e3d8!important;color:#4c483e!important}
+input::placeholder,textarea::placeholder{color:#6a655a!important;opacity:1}
+.card select,#modal-ov select{-webkit-appearance:none;appearance:none;background:#fbfaf6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%2324252a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 12px center!important;padding-right:34px!important}
+.fg label,.card label,#modal-ov label{font-size:16px!important;color:var(--ps)!important;font-weight:500!important}
+#modal-ov .lbl{font-size:var(--fs)!important}#modal-ov label.btn{color:var(--ink)!important;display:inline-flex;align-items:center}
+#modal-ov label:has(input[type=checkbox]),#modal-ov label:has(input[type=radio]),.card label:has(input[type=checkbox]){padding-top:10px!important;padding-bottom:10px!important;min-height:44px;min-width:44px}
+/* 視窗 */
+#modal-ov{background:rgba(20,21,24,.72)!important;backdrop-filter:none!important}
+#modal-ov>div{background:var(--paper)!important;color:var(--pk);border-radius:12px!important}
+#modal-ov .modal-title{background:none!important;color:var(--pk);border-bottom:1px solid var(--line)!important;padding:0 0 12px!important;margin-bottom:14px;position:static;justify-content:space-between;border-radius:0!important}#modal-ov .modal-title b{font-size:22px!important}
+#modal-ov .save-btns{background:none!important;border:0!important;padding:16px 0 0!important;flex-wrap:wrap}
+#erp-toast{background:#17181b!important;color:#fff!important;font-size:17px!important;border-radius:10px!important;padding:14px 20px!important;box-shadow:0 0 0 1px #6a6e77,0 12px 32px rgba(0,0,0,.45);max-width:calc(100vw - 40px)}
+#erp-toast.hm-err{box-shadow:0 0 0 2px #ff7a4a}
+/* 操作說明 */
+.sop-box{background:none!important;border:0!important;margin-bottom:12px!important}
+.sop-header{background:#2a2c31!important;border-radius:10px;color:var(--ink)!important;min-height:48px;font-size:17px!important;font-weight:500!important}
+.sop-badge{background:none!important;color:var(--sub)!important;font-size:16px!important;font-weight:400!important;padding:0!important}.sop-toggle{color:var(--ink)!important;font-size:16px!important}
+.sop-body.open{background:var(--paper);color:var(--pk);border-radius:4px;margin-top:8px;padding:14px 16px!important}
+.sop-body *{font-size:16px!important}.sop-flow-step,.sop-section{background:#e6e3d8!important;border:0!important;color:var(--pk)!important}.sop-section-title{color:var(--pk)!important;border-color:#c9c4b4!important}.sop-flow-arrow{color:var(--ps)!important}.sop-num{background:#3b3e45!important;width:24px!important;height:26px!important;font-size:var(--fs)!important}.sop-steps li{color:var(--pk)}
+.sop-tip,.tip{background:#ffe7a6!important;color:var(--pk)!important;border:0!important;border-radius:4px!important;font-size:16px!important}.sop-warn,.warn-box{background:#e6e3d8!important;color:#a63a12!important;border:0!important;border-radius:4px!important;font-size:16px!important}
+/* 搜尋清單 */
+.ss-list{background:#fbfaf6!important;color:var(--pk);border-color:#8a8577!important}.ss-item{font-size:16px!important;min-height:44px;border-color:var(--line)!important}.ss-item:hover{background:#ffe7a6!important;color:var(--pk)!important}
+.recipe-row[style*="#"],.recipe-row.hm-sel{background:#ffe7a6!important}
+/* 登入 */
+#login-overlay{background:linear-gradient(180deg,#36383e,#25272b)!important;align-items:flex-start!important;overflow-y:auto;padding:30px 20px 40px}
+.hm-loginbox{background:none!important;box-shadow:none!important;padding:0!important;width:100%!important;max-width:420px!important;color:var(--ink)!important}
+.hm-loginbox h1{color:var(--ink);font-size:28px;line-height:1.25;margin-bottom:18px}
+.hm-paper{background:var(--paper);color:var(--pk);border-radius:4px;box-shadow:0 1px 3px rgba(20,18,14,.32);padding:20px 18px}
+.hm-paper label{font-size:16px!important;color:var(--ps)!important;font-weight:500!important}.hm-paper input:not([type=checkbox]){min-height:52px!important;font-size:18px!important;border:1px solid #8a8577!important;background:#fbfaf6!important;color:var(--pk)!important}
+.hm-paper input:focus{box-shadow:0 0 0 2px #24252a}
+.hm-paper button{background:var(--key)!important;color:var(--ink)!important;border:0!important;border-radius:10px!important;box-shadow:var(--keysh);font-size:17px!important;min-height:52px}
+.hm-lform .hm-paper button,.hm-paper button.hm-main{background:var(--yel)!important;color:#2a1d00!important;min-height:64px;font-size:23px!important;border-radius:12px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 1px 1px rgba(20,18,14,.4),0 5px 9px rgba(20,18,14,.25)}
+.hm-paper button.hm-del{background:transparent!important;color:#a63a12!important;box-shadow:inset 0 0 0 2px #a63a12}
+.hm-paper select{min-height:52px;font-size:18px!important;border:1px solid #8a8577!important;background:#fbfaf6!important;color:var(--pk)!important}
+.hm-paper label:has(input[type=checkbox]){min-height:44px}.hm-lv{text-align:center;color:var(--sub);margin-top:16px;font-size:16px}
+.hm-paper .hm-pickrow{border-color:#8a8577!important}.hm-paper [id$="-err"]{color:#a63a12!important;font-size:17px!important}
+.hm-paper #login-err{color:#a63a12!important;font-size:17px!important}.hm-paper div[style*="text-align"]{font-size:16px!important;color:var(--ps)!important}.hm-paper div[style*="text-align"] b{color:var(--pk)!important}
+.hm-paper a{display:inline-flex;align-items:center;min-height:44px;color:var(--pk)!important;text-decoration:underline!important;text-underline-offset:4px;font-size:17px!important}
+#hm-test{margin-top:16px;color:var(--sub);font-size:16px}#hm-test button{margin-top:8px;background:var(--key);color:var(--ink);border:0;border-radius:10px;padding:8px 16px;font-size:16px}
+#demo-mode-banner{background:#ffe7a6!important;color:#24252a!important;font-size:16px!important;box-shadow:none!important;position:static!important;font-weight:500!important}#demo-mode-banner~*{}#topbar{margin-top:0!important}
+.hm-wrap{min-width:0}
+}
+/* 手機與平板 */
+@media screen and (max-width:1100px){
+:root{--fs:16px}
+body{padding-bottom:calc(74px + env(safe-area-inset-bottom))}
+#topbar{position:static!important}
+#topbar-row1{height:auto!important;min-height:60px;flex-wrap:wrap;padding:6px 20px!important}
+#hm-tools{display:block!important}
+#topbar-row1>div:last-child{display:none!important}
+body.hm-tools #topbar-row1>div:last-child{display:flex!important;flex-wrap:wrap;width:100%;padding:4px 0 8px;gap:10px!important}
+#topbar-right{width:100%;flex-wrap:wrap;padding:0!important}#topbar-right>span:nth-of-type(2){flex:1}
+.logo{flex:1;min-width:0;white-space:normal!important;flex-wrap:wrap;gap:0 8px!important}
+#topbar-row2{position:fixed!important;left:0;right:0;bottom:calc(62px + env(safe-area-inset-bottom));max-height:calc(100dvh - 110px);overflow-y:auto;background:#17181b;padding:8px 16px 16px!important;border-radius:14px 14px 0 0;box-shadow:0 -12px 32px rgba(0,0,0,.45);display:none!important;z-index:990}
+body.hm-more #topbar-row2{display:block!important}
+#nav-bar{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important}
+#nav-bar .nav-btn{min-height:54px;background:var(--key)!important;color:var(--ink)!important;border:0!important;border-radius:12px!important;box-shadow:var(--keysh)!important;padding:4px 8px!important;white-space:normal}
+#nav-bar .nav-btn.active{box-shadow:inset 0 4px 0 var(--y)!important;font-weight:700!important}
+.hm-gh{grid-column:1/-1;border:0;background:none;color:#c9c7c1;font-size:17px;min-height:36px!important;padding:6px 2px 0;pointer-events:none}#undo-count{font-size:16px!important}
+.hm-view{grid-column:1/-1;margin:4px 0;order:-999!important}
+#hm-bottom{position:fixed;left:0;right:0;bottom:0;z-index:995;display:flex;background:#17181b;padding-bottom:env(safe-area-inset-bottom)}
+#hm-bottom button{flex:1 1 0;min-width:0;min-height:62px;border:0;background:none;color:#c9c7c1;font-size:17px;padding:4px 0 0}
+#hm-bottom button.on{color:#fff;font-weight:700;box-shadow:inset 0 4px 0 var(--y)}
+#cost-content{padding:0 20px 24px!important}#hm-lcd{padding:12px 20px 0}
+#erp-toast{bottom:84px!important;right:20px!important;left:20px}
+}
+@media screen and (max-width:700px){
+.hm-lcd{padding:13px 16px}.hm-lcd .st{font-size:31px}
+#cost-content .grid4,#cost-content .grid3{grid-template-columns:1fr 1fr!important}#cost-content .grid2{grid-template-columns:minmax(0,1fr)!important}
+.metric{padding:12px 14px!important}.metric-val{font-size:22px!important}
+.card{padding:16px!important}.card.hm-flush{padding:0!important}
+#cost-content [style*="grid-template-columns"]:not(.grid4):not(.grid3),#modal-ov [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}
+#cost-content [style*="repeat(4,1fr)"]{grid-template-columns:1fr 1fr!important}
+#cost-content [style*="repeat(7"]{grid-template-columns:repeat(7,minmax(96px,1fr))!important}
+.form-row{grid-template-columns:minmax(0,1fr)!important}
+[style*="grid-template-columns"]>*,.grid4>*,.grid3>*,.grid2>*{min-width:0}
+#cost-content div:has(>.page-title){flex-wrap:wrap}#cost-content .page-title{flex:1 1 100%;margin-bottom:8px}.hm-seg{width:100%}.hm-seg .btn{flex:1 1 30%;padding:6px 4px!important}
+.btn.hm-main{width:100%}.tbl .btn.hm-main{width:auto}
+#modal-ov{padding:10px!important}#modal-ov>div{padding:18px 16px!important}
+[style*="grid-template-columns"]>[style*="span"],.form-row>*{grid-column:auto!important}#modal-ov .btn{white-space:normal}#modal-ov div:has(>.btn.hm-main){flex-wrap:wrap}#modal-ov label:has(#cu-needtax){display:block!important}#modal-ov .tbl.hm-rows tr{padding:12px 4px}#modal-ov .save-btns .btn.hm-main{order:-1}
+/* 表格逐筆顯示 */
+.tbl.hm-rows,.tbl.hm-rows tbody{display:block}.tbl.hm-rows thead{display:none}
+.tbl.hm-rows tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px;padding:12px 16px;border-bottom:1px solid #c9c4b4}
+.tbl.hm-rows td{display:block;border:0!important;padding:4px 0!important;text-align:left!important;font-size:17px!important;min-width:0!important;overflow-wrap:anywhere;white-space:normal!important}
+.tbl.hm-rows td span[style*="background"]{display:inline-block}
+.tbl.hm-rows td[data-l]::before{content:attr(data-l);display:block;font-size:16px;color:#5f5a4e;font-weight:400}
+.tbl.hm-rows td.hm-name{grid-column:1/-1;font-size:20px!important;font-weight:700}.tbl.hm-rows td.hm-name::before{display:none}
+.tbl.hm-rows td[colspan],.tbl.hm-rows td.hm-act{grid-column:1/-1}.tbl.hm-rows td.hm-act::before{display:none}.tbl.hm-rows td.hm-act{display:flex;flex-wrap:wrap;gap:8px;padding-top:8px!important}
+.tbl.hm-rows td.hm-act>*{flex:1 1 auto}.tbl.hm-rows td.hm-none{display:none}
+}
+@media screen and (max-width:374px){.hm-lcd .st{font-size:28px}#hm-bottom button{font-size:16px}#cost-content{padding:0 16px 24px!important}#hm-lcd{padding:12px 16px 0}#topbar-row1{padding:6px 16px!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media screen{
+.badge{color:inherit!important}.card .badge,.tbl .badge,#modal-ov .badge{color:var(--pk)!important}
+.tbl td{font-size:var(--fs)!important}.card .lbl,.card .sub,.card small{font-size:var(--fs)!important}
+#order-section .tab-btn{color:var(--ink)!important;background:var(--key)!important;font-size:16px!important;min-height:44px}#order-section .tab-btn.active{box-shadow:inset 0 -4px 0 var(--y)!important;font-weight:700}
+}
+@media screen and (max-width:1100px){.card.hm-flush{overflow-x:auto!important}}
+/* 第二批：採購、進貨、叫貨、效期、標籤、門市庫存、調撥、盤點、菜單、銷售、工單 */
+@media screen{
+.hm-seg.hm-tabs{border:0!important;margin-bottom:14px!important}
+.hm-tab{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:6px 16px!important;border:0!important;border-radius:10px!important;margin:0!important;background:transparent!important;color:var(--ink)!important;font-size:16px;text-align:center}
+.hm-tab.hm-on{background:#3b3e45!important;box-shadow:inset 0 -4px 0 var(--y)}.hm-tab span{font-size:var(--fs)!important;opacity:1!important}
+.hm-tile div:empty{display:none}.hm-tile:hover{background:#eae7dc!important}
+#order-section{background:none!important;max-width:1440px;padding:0 24px 32px}
+#order-section::before{content:'出貨單與 Excel 表單';display:block;font-size:24px;font-weight:700;color:var(--ink);margin:8px 0 12px}
+#order-section .tab-nav{display:flex;gap:4px;flex-wrap:wrap;background:#1c1e21;border-radius:14px;padding:5px;margin-bottom:14px;overflow:visible}
+#order-section .tab-btn{flex:1 1 auto;background:transparent!important;border:0!important;border-radius:10px;min-height:46px!important;font-weight:400;padding:6px 12px;white-space:normal}
+#order-section .tab-btn.active{background:#3b3e45!important}
+#order-section .sheet{display:none}#order-section .sheet.active{display:block}
+#order-section .form-header,#order-section .table-wrap,#order-section .footer-card{background:var(--paper);color:var(--pk);border-radius:4px;box-shadow:0 1px 3px rgba(20,18,14,.32);margin-bottom:14px}
+#order-section .form-header,#order-section .footer-card{padding:18px 20px}
+#order-section .company{font-size:20px;font-weight:700;margin-bottom:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}#order-section .company .badge{font-size:16px!important}
+#order-section .header-grid{display:grid;gap:12px 16px!important}#order-section label,#order-section .sig-field span{display:block;font-size:16px!important;color:var(--ps)!important;font-weight:500;margin-bottom:4px}
+#order-section input:not([type=file]),#order-section select{width:100%;min-height:44px;border:1px solid #8a8577!important;border-radius:8px!important;background:#fbfaf6!important;color:var(--pk)!important;font-size:17px!important;padding:8px 10px!important}
+#order-section input[readonly]{background:#e6e3d8!important;color:#4c483e!important}
+#order-section td input.qty-input{width:84px!important;text-align:center}#order-section td input.has-value{background:#ffe7a6!important;font-weight:700}#order-section td input.note-input{min-width:120px}
+#order-section .table-title{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;font-size:18px;font-weight:700}#order-section .table-title span{color:var(--pk)!important}
+#order-section table{width:100%;border-collapse:collapse;font-size:var(--fs)}#order-section th{background:#36383e;color:var(--ink);font-weight:500;padding:10px 8px;white-space:nowrap;text-align:center}#order-section th.left{text-align:left}#order-section th span{font-size:var(--fs)!important;opacity:1!important}
+#order-section td{padding:6px 8px;border-bottom:1px solid var(--line)}#order-section tbody tr:nth-child(even){background:#eae7dc}#order-section td.price,#order-section td.amount{text-align:right;white-space:nowrap}#order-section td.unit{text-align:center}
+#order-section .footer-card{display:grid;gap:16px 24px}#order-section .sig-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}#order-section .sig-block>label{color:var(--pk)!important;font-weight:700}
+#order-section .action-bar{background:#17181b;border:0;border-radius:12px;padding:12px 18px;position:sticky;bottom:10px;z-index:5;color:var(--ink);flex-direction:row}
+#order-section .total-summary{font-size:18px}#order-section .grand-total{font-size:24px;font-weight:700}#order-section #autoSaveStatus{font-size:16px!important;color:var(--sub)!important}#order-section .btns{display:flex;gap:10px;flex-wrap:wrap}
+#order-section .btn-reset{background:transparent!important;box-shadow:inset 0 0 0 2px #ff9a75!important;color:#ffc9b3!important}
+#order-section .print-overlay,#order-section .xl-overlay{display:none;position:fixed;inset:0;background:rgba(20,21,24,.72);z-index:1200;padding:20px;overflow-y:auto}#order-section .print-overlay.open,#order-section .xl-overlay.open{display:flex}
+#order-section .print-modal,#order-section .xl-modal{margin:auto;width:100%;max-width:560px;background:var(--paper);color:var(--pk);border-radius:12px;padding:20px 22px;font-size:17px}
+#order-section h3{font-size:22px;margin-bottom:6px}#order-section .print-choice-icon,#order-section .xl-icon{display:none}
+#order-section .print-choice{display:block;border:1px solid #8a8577;border-radius:10px;padding:12px 16px;margin-top:10px;cursor:pointer;min-height:44px}#order-section .print-choice.selected{background:#ffe7a6;box-shadow:inset 0 0 0 2px #24252a}
+#order-section .print-choice-title{font-weight:700}#order-section .print-choice-desc{font-size:16px;color:var(--ps)}#order-section .print-choice.selected .print-choice-desc{color:#4c483e}#order-section .print-modal-btns{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+#order-section .xl-section{margin-top:16px}#order-section .xl-section-title{font-weight:700;margin-bottom:8px}#order-section .xl-btn-row{display:flex;flex-wrap:wrap;gap:10px}
+#order-section .xl-action-btn{flex:1 1 200px;background:var(--key);color:var(--ink);border:0;border-radius:10px;box-shadow:var(--keysh);padding:10px 14px;text-align:left;font-size:16px}#order-section .xl-text{display:block}#order-section .xl-text b{display:block;font-size:17px}#order-section .xl-text span{font-size:16px;color:var(--sub)}
+#order-section .xl-drop{position:relative;border:2px dashed #8a8577;border-radius:10px;padding:18px;text-align:center;background:#fbfaf6}#order-section .xl-drop input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}#order-section .xl-drop-text b{display:block}
+#order-section .xl-result:not(:empty){margin-top:10px;padding:10px 14px;background:#ffe7a6;border-radius:4px}#order-section .xl-result.err{background:#e6e3d8;color:#a63a12}
+.save-toast{position:fixed;right:20px;bottom:84px;z-index:1300;background:#17181b;color:#fff;font-size:17px;border-radius:10px;padding:14px 20px;box-shadow:0 0 0 1px #6a6e77,0 12px 32px rgba(0,0,0,.45);visibility:hidden}.save-toast.show{visibility:visible}
+}
+@media screen and (max-width:1100px){#order-section{padding:0 20px 24px}#order-section .action-bar{bottom:calc(70px + env(safe-area-inset-bottom))}}
+@media screen and (max-width:700px){#order-section .tab-btn,.hm-tab{flex:1 1 40%}#order-section .header-grid,#order-section .footer-card{grid-template-columns:minmax(0,1fr)!important}#order-section .header-grid>*{grid-column:auto!important}
+#order-section .action-bar{position:static;flex-direction:column;align-items:stretch}#order-section .btns .btn{flex:1 1 40%}#cost-content [style*="60vh"]{max-height:none!important}}
+@media print{#hm-lcd,#hm-bottom,.hm-view,.hm-gh,#hm-tools{display:none!important}}
+@media screen{
+.tbl td[data-l="類別"] .badge::before,.tbl td[data-l="來源"] .badge::before{display:none}
+#cost-content .tbl td.hm-name{min-width:6.5em}
+#cost-content [style*="height:150px"]>div,#cost-content [style*="height: 150px"]>div{max-width:72px}
+#modal-ov button *{color:inherit!important}#modal-ov button[style*="text-align: left"]{white-space:normal!important;text-align:left}
+#mu-comp-list{overflow-x:auto}#order-section .company span{font-size:16px!important}#lb-preview:not(:has(div)){font-size:16px!important}
+}
+@media screen and (max-width:700px){
+#cost-content div:has(>.btn.hm-main){flex-wrap:wrap;width:100%}#cost-content div:has(>.btn.hm-main)>.btn{white-space:nowrap}#cost-content div:has(>.btn.hm-main)>.btn:not(.hm-main){flex:1 1 auto}
+#cost-content .grid3:has(>.hm-tile){grid-template-columns:minmax(0,1fr)!important}.tbl.hm-rows td.hm-name{order:-1}
+}
+@media screen and (min-width:701px){#modal-ov>div:has(#mu-comp-list){min-width:min(860px,94vw)!important}}
+@media screen and (max-width:700px){#mu-comp-list table{min-width:620px}}
+@media screen{#order-section [id$="_typebadge"]{font-size:16px!important}#lb-preview [style*="dashed"]>div:first-child{font-size:16px!important}}
+@media screen{.buy-tax-calc{background:#ffe7a6!important;border:0!important;border-radius:4px!important}
+#modal-ov button[style*="text-align: left"]{display:block!important;width:100%}#mu-comp-list select{min-width:128px!important}
+.card.hm-tile:focus-visible{outline-color:#ffd765!important}}
+@media screen and (max-width:700px){#modal-ov [style*="repeat(5"]{grid-template-columns:1fr 1fr!important}#mu-comp-list table{min-width:700px}}
+
+/* 第三批：帳務、管理、設定；備份警示列 */
+@media screen{
+.tax-kpi-card{border:1px solid var(--line)!important;border-radius:4px!important;box-shadow:none!important;transform:none!important;background:var(--paper)!important}
+.tax-kpi-card .lbl,.tax-kpi-card .sub{font-size:16px!important;color:var(--ps)!important;font-weight:500!important}.tax-kpi-card .val{font-size:24px!important;color:var(--pk)!important;overflow-wrap:anywhere}
+.tax-badge,.tax-badge.tax-mini{font-size:var(--fs)!important;font-weight:500!important;background:none!important;border:0!important;padding:0!important;color:var(--pk)!important}
+.ing-tax-list{max-height:none!important;border:0!important}.ing-tax-row{min-height:52px;font-size:16px!important}.ing-tax-row:hover{background:#eae7dc!important}.ing-tax-row .id,.ing-tax-row .ct,.ing-tax-row>div{font-size:16px!important;color:var(--ps)!important}.ing-tax-row .nm{font-size:17px;color:var(--pk)}
+.ing-tax-row>div:nth-child(3){display:none}.ing-tax-row{grid-template-columns:64px 1fr 100px 110px!important}
+.badge-blue::before{content:none}.tbl td[data-l="狀態"] .badge-blue::before{content:'';flex:0 0 11px;width:11px;height:11px;border-radius:50%;background:#f2b21f;box-shadow:0 0 0 2px #1b1c20;margin-left:2px}
+.tbl td[data-l="角色"] .badge::before,.tbl td[data-l="原因"] .badge::before,.tbl td[data-l="類型"] .badge::before,[data-pg=allergen] .badge::before,.tbl td[data-l="含有過敏原"] .badge::before{display:none!important}
+[data-pg=allergen] div>.badge{color:var(--ink)!important;margin-right:12px}[data-pg=allergen] .tbl .badge{color:var(--pk)!important;margin-right:12px}
+[data-pg=profit] .tbl td,[data-pg=profit] .tbl tr{background-color:transparent!important}[data-pg=profit] .tbl tbody tr:nth-child(even){background-color:#eae7dc!important}[data-pg=profit] .tbl td{padding:10px 8px!important}
+.hm-tile2{min-height:52px;border:1px solid #8a8577!important;background:#fbfaf6!important}.hm-tile2:hover{background:#eae7dc!important}
+.hm-alert{background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;margin:0!important;padding:12px 2px!important;min-height:52px;gap:14px}.hm-alert:hover{background:#e0dccf!important}.hm-alert:last-child{border-bottom:0!important}
+.hm-alert>:last-child{margin-left:auto;text-decoration:underline;text-underline-offset:4px;white-space:nowrap;color:var(--pk)!important}
+#ver-update-bar{background:#17181b!important;color:#fff!important;font-size:17px!important;padding:10px 90px 10px 20px!important;font-weight:500!important}#ver-upd-go{display:inline-flex;align-items:center;min-height:44px;font-weight:700;padding:0 8px}#ver-upd-x{display:flex;align-items:center;min-height:44px;font-size:17px!important}
+.hm-alert::before{content:'';flex:0 0 11px;width:11px;height:11px;border-radius:50%;background:#c3c2bd;box-shadow:0 0 0 2px #1b1c20;margin-left:2px}.hm-alert.hm-bad::before{background:#ff7a4a}.hm-alert.hm-warn::before{background:#f2b21f}
+.hm-chip{background:#e6e3d8!important;border-radius:8px!important;padding:0 0 0 12px!important;font-size:16px!important;gap:0!important}
+#cost-content button.hm-chipdel.hm-chipdel:not(.btn){background:none!important;box-shadow:none!important;color:#a63a12!important;padding:4px 10px!important}
+#cloud-backup-btn{display:inline-flex;align-items:center;gap:9px}#cloud-backup-btn::before{content:'';width:11px;height:11px;border-radius:50%;background:#63d08c;box-shadow:0 0 0 2px #1b1c20}#cloud-backup-btn.hm-nobak::before{background:#ff7a4a}
+:is(#ob-bar,#stale-bar,#cloud-denied-bar){background:#17181b!important;color:#fff!important;font-size:17px!important;padding:10px 20px!important;box-shadow:0 -1px 0 #6a6e77,inset 0 3px 0 #ff7a4a;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px}
+:is(#ob-bar,#stale-bar,#cloud-denied-bar) button{margin:0!important;min-height:44px!important;font-size:16px!important;background:var(--key)!important;color:var(--ink)!important;border-radius:10px!important;box-shadow:var(--keysh)}
+body:has(#ob-bar,#stale-bar,#cloud-denied-bar) #cost-content{padding-bottom:120px!important}
+}
+@media screen and (min-width:1101px){:is(#ob-bar,#stale-bar,#cloud-denied-bar){left:var(--side)!important}}
+@media screen and (max-width:1100px){:is(#ob-bar,#stale-bar,#cloud-denied-bar){bottom:calc(62px + env(safe-area-inset-bottom))!important;z-index:980!important}body:has(#ob-bar,#stale-bar,#cloud-denied-bar) #cost-content{padding-bottom:170px!important}}
+@media screen and (max-width:700px){.tax-kpi-grid{grid-template-columns:1fr 1fr!important}.ing-tax-row{grid-template-columns:1fr auto!important}.ing-tax-row .id{display:none}.hm-alert{flex-wrap:wrap}.hm-alert>:nth-child(1){flex:1 1 80%}
+#cost-content pre,#modal-ov pre{white-space:pre-wrap;overflow-wrap:anywhere}#modal-ov>div{min-width:0!important;max-width:100%!important}.hm-alert>:last-child{margin-left:27px}[data-pg=profit] .tbl td{padding:4px 0!important}}
+@media screen{#cost-content input[style*="flex"]{min-width:0}}
+@media screen and (max-width:700px){.ing-tax-row>div:nth-child(2){grid-row:1/3}.ing-tax-row>div:nth-child(5){grid-column:2}}
+@media screen{#modal-ov .tr-name,#modal-ov .tr-rate{min-width:0!important;width:0}}
+</style>
+<!-- 外觀樣式（結束） -->
 </head>
 <body>
 <div id="topbar">
@@ -11040,7 +11314,7 @@ document.addEventListener('keydown',function(e){
 // ══════════════════════════════════════════════════════
 // 📌 系統版本管理
 // ══════════════════════════════════════════════════════
-var SYSTEM_VERSION='2.40.9';
+var SYSTEM_VERSION='2.41.0';
 var BUILD_NUMBER='20260902-density';
 var VERSION_HISTORY=[
   {ver:'2.0.0',build:'20260423-002',date:'2026-04-23',changes:[
@@ -17183,6 +17457,236 @@ console.log('✅ v2.40.4 補丁：6 個刪除功能補上稽核紀錄');
 })();
 /*PATCH-2404-END*/
 
+</script>
+<!-- [v2.41.0] 共用畫面規則 UI_RULES 1.0：只調整顯示方式與用語，不改計算、權限、存入內容。移除本段與上方外觀樣式即恢復原畫面 -->
+<script>/* 七段數字鐘 v1.0｜用法：元素.innerHTML = hmSegs('09:00-17:00','09:00 到 17:00')
+   只接受數字與 : - . ；第二個參數是給螢幕報讀用的文字。不用於金額。 */
+var _SEG={'0':'abcdef','1':'bc','2':'abged','3':'abgcd','4':'fgbc','5':'afgcd','6':'afgedc','7':'abc','8':'abcdefg','9':'abcdfg'};
+function hmSegs(s,label){
+  var w=26,h=54,k=6,x=0,on='',off='',r=function(a,b,c,d){return '<rect x="'+a+'" y="'+b+'" width="'+c+'" height="'+d+'" rx="2"/>'};
+  s.split('').forEach(function(ch){
+    if(ch===':'){on+=r(x+2,15,6,6)+r(x+2,34,6,6);x+=15;return}
+    if(ch==='-'){on+=r(x+2,24,14,6);x+=24;return}
+    if(ch==='.'){on+=r(x+1,48,6,6);x+=13;return}
+    var P={a:[x+4,0,w-8,k],g:[x+4,h/2-k/2,w-8,k],d:[x+4,h-k,w-8,k],f:[x,4,k,h/2-6],b:[x+w-k,4,k,h/2-6],e:[x,h/2+2,k,h/2-6],c:[x+w-k,h/2+2,k,h/2-6]},m=_SEG[ch]||'';
+    'abcdefg'.split('').forEach(function(q){var t=r.apply(null,P[q]);if(m.indexOf(q)>=0)on+=t;else off+=t});
+    x+=w+6;
+  });
+  var W=x-2;
+  return '<svg role="img" aria-label="'+String(label||s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})+'" width="'+W+'" height="'+h+'" viewBox="0 0 '+W+' '+h+'"><g transform="skewX(-4) translate(4 0)" fill="#1f211d"><g opacity=".05">'+off+'</g>'+on+'</g></svg>';
+}
+
+/* 好洺餐飲共用畫面：生管系統外觀層 v0.1（依 UI_RULES.md 1.0）
+   只調整顯示：畫面文字、顏色與既有按鈕的排列。不改變數、計算、權限與儲存內容。 */
+(function(){
+  /* 用語對照：只影響顯示 */
+  var T=[
+  ['操作說明 SOP','操作說明'],['示範訪客:','示範帳號：'],['(虛構資料,試用功能)','（虛構資料，僅供試用）'],['請輸入帳號和密碼','請輸入帳號及密碼'],
+  ['正在向人資系統確認帳號…','正在向人資系統確認帳號'],['帳號或密碼不符，而且目前連不到人資系統確認最新帳號。請檢查網路後再試一次','帳號或密碼不符，且目前無法連線至人資系統確認帳號。請檢查網路連線後再試'],
+  ['此帳號已停用（員工已離職）','此帳號已停用'],['需要的話請找老闆到','如需使用，請洽老闆於'],['開權限','開通權限'],['沒有這個模組的權限','無此功能的使用權限'],['你的身分是','目前身分為'],['你的身分','目前身分'],['不能開啟這個頁面','無法開啟此頁面'],['請聯繫管理員','請洽管理員'],
+  ['你目前使用臨時密碼','目前使用臨時密碼'],['請抄下保管','請妥善保存'],['此密碼僅顯示這一次，請立即抄下','此密碼僅顯示一次，請立即記錄'],['登入後系統會要求你變更密碼','登入後須變更密碼'],['要重設的帳號','重設帳號'],['← 返回登入','返回登入'],['← 返回','返回'],['四個字來確認操作','以確認操作'],['您的任何操作不會影響真實系統','所有操作均不影響正式系統'],['此頁所有資料為虛構,僅供功能展示','本頁資料均為虛構，僅供功能展示'],
+  ['點此立即更新','立即更新'],['系統有新版本','系統有新版本'],['先不要','稍後'],['剛剛更新了資料','已更新資料'],['你畫面上看到的可能已經是舊的','目前畫面可能不是最新資料'],['資料目前只存在這台裝置','資料目前僅存於此裝置'],['現在的變更只存在這台裝置，其他裝置看不到，也沒有雲端備份','目前的變更僅存於此裝置，其他裝置無法查看，亦無雲端備份'],
+  ['這份資料在別的地方被改過了','此資料已於其他裝置或分頁修改'],['你現在存下去，會把對方的變更「整批蓋掉」','若現在儲存，將覆蓋對方的全部變更'],['重新載入頁面拿到最新資料，再重做你剛才的動作','重新載入頁面取得最新資料後，再次執行操作'],['確定要照樣存（蓋掉對方的變更）嗎？','是否仍要儲存並覆蓋對方的變更？'],['別的裝置或分頁','其他裝置或分頁'],
+  ['這筆已經存過了，不用再按一次','此筆資料已儲存，無須重複操作'],['您有未儲存的變更','尚有未儲存的變更'],['按「確定」放棄變更並關閉','選擇「確定」：放棄變更並關閉'],['按「取消」回到表單繼續編輯','選擇「取消」：返回表單繼續編輯'],
+  ['點此搜尋或選擇...','搜尋或選擇'],['點此搜尋類別...','搜尋類別'],['點此搜尋單位...','搜尋單位'],['點此搜尋型態...','搜尋型態'],['點此搜尋供應商...','搜尋供應商'],['找不到符合條件的項目','查無符合條件的項目'],['— 請選擇 —','請選擇'],
+  ['輸入名稱/編號/類別,或注音(ㄐ→雞)','名稱、編號、類別或注音首字母'],['搜尋配方名稱/代碼/分類,或注音首字母 (ㄐ→雞/醬)','搜尋配方名稱、代碼、分類或注音首字母'],['搜尋供應商名稱/聯絡人/類別,或注音首字母 (ㄈ→福聯)','搜尋供應商名稱、聯絡人、類別或注音首字母'],['搜尋客戶名稱/代碼/聯絡人/統編,或注音首字母','搜尋客戶名稱、代碼、聯絡人、統編或注音首字母'],['配方/批號/負責人...','配方、批號或負責人'],
+  ['無符合條件的食材','查無符合條件的食材'],['無符合條件的生產紀錄','查無符合條件的生產紀錄'],
+  ['⚠️ 有食材還沒填進價，配方成本仍然偏低','部分食材尚未填寫進價，配方成本偏低'],['有食材還沒填進價，配方成本仍然偏低','部分食材尚未填寫進價，配方成本偏低'],['種食材已建檔但進價是 0','種食材已建檔，但進價為 0'],['點此到食材庫補進價','前往食材庫補填進價'],['最常用的：','最常用：'],['還有','另有'],['配方成本系統性低估警示','配方成本低估提醒'],['所有配方成本都偏低','配方成本均偏低'],['點此查看缺料報告','查看缺料報告'],['點此查看詳情','查看詳情'],['種配方常用食材,影響','種配方常用食材，影響'],
+  ['本月尚無進貨，算不出比率','本月尚無進貨，無法計算比率'],['3天內到期','3 天內到期'],['全為警告','均為警告'],
+  ['← 點選左側配方卡查看詳情','請選擇配方以檢視內容'],['餐點靈感工坊','餐點研發'],['這些配方的','下列配方的'],['需要校正的','須校正的'],['沒有需要校正的','無須校正的'],['沒有需要修正的配方','無須修正的配方'],['沒有食材設定可食率','尚無食材設定可食率'],['請先填寫完整包裝資訊','請填寫完整包裝資訊'],['可食率」自動算給你看','可食率」自動計算'],['你填的是','目前填寫為'],['你輸入「','輸入「'],['你習慣的單位','慣用單位'],
+  ['這個成本會自動套用到所有配方/菜單/損耗計算','此成本將自動套用至所有配方、菜單與損耗計算'],['通常維持 100%,除非容易壞掉','通常維持 100%，易腐壞者除外'],['記得補進價!','請補填進價'],['員工偷吃','員工取用'],['你選的食材還沒做過任何配方 — 這是新菜的好機會!','所選食材尚無相關配方，可評估開發新品'],['勾選你想用的食材,系統推薦現有配方','勾選食材後，系統將列出相關配方'],['這些食材或許可以開新菜?','可評估開發的食材'],['選一項食材,看它出現在哪些配方','選擇食材以查詢使用該食材的配方'],
+  ['如果你的意思是「全部可食」，請填 100','如為「全部可食」，請填寫 100'],['如果你的意思是','如為'],['這代表買 100 公斤只有','此數值表示每進貨 100 公斤僅有'],['請先填入食材名稱和單位','請填寫食材名稱與單位'],['請填入名稱','請填寫名稱'],
+  ['庫存沒有調整','庫存未調整'],['實際數量不能是負數','實際數量不可為負數'],['數量沒有變化','數量未變更'],['庫存會變成 0,請事後盤點修正','庫存將變為 0，請於盤點後修正'],
+  ['盤點後數字對不上就按「校正」，系統會記錄在庫存異動歷史裡','盤點數量不符時，請使用「校正」，系統將記錄於庫存異動歷史'],['成品庫存只會在','成品庫存僅於'],['時增加，「','時增加，於「'],['登錄一筆生產、或完成一張工單之後，成品就會自動入庫','登錄生產紀錄或完成工單後，成品將自動入庫'],['生產完成自動入庫；轉售出貨自動出庫','生產完成時自動入庫，轉售出貨時自動出庫'],
+  ['▶開始+扣料','開始並扣料'],['(省事派)',''],['省事派',''],['（拋給財務系統）','（供財務系統使用）'],['(拋給財務系統)','（供財務系統使用）'],['(拿給廚師補進價)','（供補填進價）'],['選了食材會自動帶入','選擇食材後自動帶入'],['會自動從庫存扣料','將自動扣減庫存'],['會標記完成','將標記為完成'],['會在此顯示','將於此顯示'],['不勾＝未稅','未勾選者為未稅'],['不勾=未稅','未勾選者為未稅'],['洗後淨重','清洗後淨重'],['成本都被低估','成本均被低估'],['綠色 ✅ 表示庫存足夠，紅色 ❌ 表示不足','綠燈表示庫存足夠，橘紅燈表示不足'],['(右上紅色按鈕)','（右上方按鈕）'],['(右上綠色按鈕)','（右上方按鈕）'],['紅色 = 本月,綠色 = 過去月份','紅色為本月，深灰色為過去月份'],['綠色區塊','區塊'],['橘色待填入','待填入'],['重載 APP 回報','更新 APP 回報'],['載入中...','載入中'],['剛剛','1 小時內'],['vs 計畫:','與計畫相比：'],['尚無生產紀錄。選擇配方後可自動扣減庫存食材','尚無生產紀錄。新增紀錄後將自動扣減食材庫存'],['以下項目的單位換算不過去，這次不會扣庫存：','下列項目無法換算單位，本次不扣庫存：'],['仍要登錄這筆生產嗎？（庫存會扣到 0，不足的部分請盡快補進貨）','是否仍要登錄此筆生產？（庫存將扣至 0，不足部分請儘速補登進貨）'],['仍要登錄這筆生產嗎？','是否仍要登錄此筆生產？'],['這次不會扣庫存','本次不扣庫存'],['請先建立配方卡','請先建立配方'],
+  ['尚無排程,點擊「＋ 新增排程」開始規劃生產','尚無生產排程'],['刪除後庫存「不會自動還原」!','刪除後，庫存不會自動還原'],['編輯這筆','編輯此筆'],
+  ['目前只建單、','目前僅建立單據，'],['不動任何庫存','不異動庫存'],['出貨單下方會顯示「會扣什麼」，建議先對帳幾天再開','出貨單下方將顯示預計扣減項目，建議核對數日後再開啟'],['出貨時會','出貨時將'],['發現不對可以隨時關掉','如有異常可隨時關閉'],['隨時可以關掉','可隨時關閉'],['項沒對應，出貨時不會扣庫存','項尚未對應，出貨時不扣庫存'],['項沒對應，那些不會扣庫存','項尚未對應，該等項目不扣庫存'],['扣中央廚房','扣減中央廚房'],['庫存來源對應進度','庫存來源對應'],['尚未開啟','未開啟'],['要開啟「轉售出貨連動庫存」嗎？','是否開啟「轉售出貨連動庫存」？'],['中央廚房會扣掉對應的食材或成品','中央廚房將扣減對應的食材或成品'],['已關閉庫存連動（之後出貨不會動庫存）','已關閉庫存連動，後續出貨不異動庫存'],['只填還沒設定的品項，不會覆蓋你手動挑過的','僅填入尚未設定的品項，不覆蓋手動設定'],['分裝品請自己進去改','分裝品請自行調整'],['這些配好了','已完成配對'],['這些找不到同名的食材或配方，需要你手動挑','下列品項查無同名食材或配方，請手動選擇'],
+  ['尚無出貨記錄，請先建立轉售品項再開始出貨','尚無出貨紀錄，請先建立轉售品項'],['客戶下單頁也會跟著這個順序排','客戶下單頁亦依此順序排列'],['出貨時要扣中央廚房的哪一項','出貨時扣減的中央廚房品項'],['沒對應到的品項不會扣庫存，只會在出貨單上標示','未對應的品項不扣庫存，僅於出貨單標示'],['要扣掉幾個來源單位','扣減的來源單位數量'],['這張單會扣中央廚房','此單將扣減中央廚房'],['連動尚未開啟，以下僅供核對，庫存不會真的變動','連動未開啟，以下僅供核對，庫存不會變動'],['沒有設定庫存來源','未設定庫存來源'],['不會扣任何庫存','不扣庫存'],['沒有任何品項設定了庫存來源','尚無品項設定庫存來源'],['以下品項','下列品項'],['仍要建立這張出貨單嗎？','是否仍要建立此出貨單？'],['仍要出貨嗎？（庫存會扣到 0）','是否仍要出貨？（庫存將扣至 0）'],
+  ['已有訂單記錄，不能刪除（會讓帳對不到）','已有訂單紀錄，無法刪除'],['若該客戶用代碼登入下單，請記得告知新代碼','若客戶以代碼登入下單，請告知新代碼'],['尚無客戶資料,點「＋ 新增客戶」開始建立','尚無客戶資料'],['沒有待審核訂單','尚無待審核訂單'],['仍要核准嗎?','是否仍要核准？'],['按「確定」核准','選擇「確定」：核准'],['按「取消」進入修改售價模式','選擇「取消」：修改售價'],['不能為空','不可空白'],['可訂購品項（控制這個客戶下單頁看得到哪些）','可訂購品項（設定此客戶下單頁顯示的品項）'],['勾選此客戶可訂購的品項；沒勾的不會出現在他的下單頁','勾選此客戶可訂購的品項，未勾選者不顯示於其下單頁'],['勾選的日子才能下單','僅勾選的日期可下單'],['你選了「只開放指定品項」但一個都沒勾','已選擇「只開放指定品項」，但未勾選任何品項'],['這樣這個客戶下單頁會看不到任何品項','此客戶的下單頁將不顯示任何品項'],['確定要這樣存嗎？','是否仍要儲存？'],['請先選要複製的客戶','請選擇要複製的客戶'],['傳給客戶 (例:LINE/Email)','傳送予客戶（例：LINE、電子郵件）'],['系統會檢查額度跟時間窗','系統將檢查額度與下單時段'],['老闆建立客戶資料','建立客戶資料'],
+  ['硬刪掉的話，這些單據會指向一個不存在的資料，帳就對不起來了','若直接刪除，相關單據將失去對應資料，導致帳務不符'],['刪掉之後，上面這些地方會算不到它 —— 成本會變少、毛利會虛高，','刪除後，上述項目將無法納入計算，成本會偏低、毛利會偏高，'],['而且畫面上不會有任何錯誤訊息，你不會發現','且畫面不會顯示錯誤訊息'],['確定還是要刪嗎？','是否仍要刪除？'],['請先把上面這些處理完（結清或作廢），再回來刪','請先完成上述單據的結清或作廢，再執行刪除'],['不能刪除','無法刪除'],['這個欄位','此欄位'],['不能小於','不可小於'],['不能大於','不可大於'],['不能是負數','不可為負數'],['不能是 0','不可為 0'],['不能重複','不可重複'],['確定刪除？','確定刪除此筆資料？'],
+  ['的權限，不能執行這個動作','的權限，無法執行此操作'],['沒有填，或填的不是數字','未填寫，或非數字'],['空白會被系統當成 0 或 1 直接存進去，庫存和金額就跟著錯了，所以先擋下來','空白將被視為 0 或 1，導致庫存與金額錯誤，因此未予儲存'],['真的要 0 的話，請自己打一個 0','如數值確為 0，請輸入 0'],['沒有這個數字，算出來的成本或金額會是 0','缺少此數值，成本或金額將計為 0'],['要先這樣存起來，之後再補嗎？','是否先行儲存，稍後補填？'],['沒有填','未填寫'],
+  ['不會直接改動你手填的數字','不會直接變更手動填寫的數字'],['(實際付出去的錢)','（實際付款金額）'],['不用再手動開兩個系統登錄','無須分別於兩個系統登錄'],['生管登一次、財會確認一次','生管登錄一次，財會確認一次'],['7天內到期系統自動警告','7 天內到期時系統自動提醒'],['已過期標紅底','已過期以橘紅字標示'],['7天內','7 天內'],['已過期，請立即處理！','已過期，請立即處理'],['盡快設定','儘速設定'],['建議先電話聯繫','建議先以電話聯繫'],['(過期、壞品)','（過期、不良品）'],['要更精準 → 在食材庫各食材手動填營養值','如需提高精確度，請於食材庫填寫各食材營養值'],['才能放下完整營養表','以容納完整營養標示'],['外送/通路販售要用法規格式才符合標示規定','外送與通路販售須使用法規格式，以符合標示規定'],['內部庫存標籤用簡易格式即可','內部庫存標籤可使用簡易格式'],['食材庫沒填營養','食材庫未填寫營養資料'],['正式標籤建議手動填','正式標籤建議手動填寫'],['此動作只會減少','此操作僅減少'],['不會扣食材庫存','不扣減食材庫存'],['食材庫存是在「生產扣料」那邊扣的，兩邊都扣會變成扣兩次','食材庫存於「生產扣料」時扣減，請勿重複扣減'],['這裡登記的是「哪一批被領走了」，用來做效期追蹤與先進先出','此處登記領用批次，供效期追蹤與先進先出管理使用'],['留空則只顯示','未填寫時僅顯示'],['核准盤點：這是哪一種盤點？','核准盤點：請選擇盤點類型'],['只把庫存改成實盤數','僅將庫存調整為實盤數'],['原本帳面數字是估的、不是真的有東西不見時，選這個','適用於原帳面數量為估計值，並非實際短少時'],['系統已經正常進貨、生產扣料一段時間後，選這個','適用於系統已正常執行進貨與生產扣料後'],['調整庫存，並把盤虧','調整庫存，並將盤虧'],['點下方按鈕選擇檔案','點選下方按鈕以選擇檔案'],['搜尋菜名/成分,或注音(ㄐ→雞)','搜尋菜名、成分或注音首字母'],['— 選擇 —','請選擇'],['尚無成分,點','尚無成分，請點選'],['開始建立','建立'],['如 100','例：100'],['如 5','例：5'],['請至少填一個項目的數量','請至少填寫一項數量'],['這張採購單目前是','此採購單目前為'],['不能改成','無法變更為'],['貨已經收進來了，庫存加了、應付帳款也建了。','已完成驗收入庫，並已建立應付帳款。'],['直接改狀態不會把它們退回去，帳就會對不起來。','直接變更狀態不會沖銷庫存與帳款，將導致帳務不符。'],['要退貨請按「退貨」，庫存與應付才會一起回沖。','如需退貨，請使用「退貨」，庫存與應付帳款將一併沖銷。'],['這張單已經取消了，不能再改回去。要重新採購請開一張新的。','此採購單已取消，無法恢復。如需採購，請新增採購單。'],['取消後就不能再改回來了','取消後無法恢復'],['核准後將自動把庫存調整成實盤數','核准後將自動調整庫存為實盤數'],['只調整庫存、不記損耗','僅調整庫存，不登錄損耗'],['差額不記損耗','差額不登錄損耗'],['已記入損耗','已登錄為損耗'],['以下食材有問題','下列食材須確認'],['仍要繼續領料？（不足的會扣到 0）','是否仍要領料？（不足部分扣至 0）'],['單位換算不過去','單位無法換算'],['兩邊換算不過去','無法換算'],['不會重複扣庫存','不重複扣庫存'],['不會重複搬庫存','不重複調撥庫存'],['但庫存未搬動','但庫存未變更'],['這筆調撥沒有完成','此筆調撥未完成'],['把單位改成一致，再確認這張調撥單','將單位調整為一致，再確認此調撥單'],['的門市庫存裡查不到','的門市庫存查無'],['沒有其他門市可複製','無其他門市可複製'],['當前門市沒有作用中版本','目前門市無作用中版本'],['複製過去會新增(不覆蓋)。繼續?','複製後將新增資料，不會覆蓋。是否繼續？'],['複製到哪個門市?','請選擇目標門市：'],['從哪個版本複製?','請輸入來源版本'],['輸入編號:','請輸入編號：'],['XLSX 未載入','Excel 元件未載入'],['生產中...','生產中'],
+  ['稅務管理 v2.1.0','稅務管理'],['稅務管理 v2.1','稅務管理'],['損耗管理作業 v2 (含類型分類+自動扣庫存+財會推送)','損耗管理作業'],['30 項食材稅別總覽','食材稅別總覽'],['點擊列可編輯','點選品項可編輯'],['點擊任意食材可編輯確認','點選食材可編輯並確認'],['點頂部「','點選上方「'],['儲存後 buyLog 自動','儲存後自動'],['點擊食材編輯','點選食材並編輯'],['點擊食材的','點選食材的'],['逐一點擊','逐一點選'],['點擊上方按鈕檢視所有備份並還原','點選上方按鈕可檢視及還原備份'],['點擊','點選'],['點左上','點選左上'],['點右上','點選右上'],['點品項看','點選品項查看'],['點警示卡','點選警示項目'],
+  ['點擊前往 ing →','前往食材庫存'],['點擊前往 batch →','前往效期管理'],['點擊前往 ap →','前往應付帳款'],['點擊前往 equip →','前往設備保養'],['點擊前往 po →','前往採購單'],['點擊前往 contract →','前往合約'],['點擊前往 waste →','前往損耗管理'],
+  ['<b>毛利%</b>=只算食材成本｜<b>淨利%</b>=含人事/店租/水電/雜支｜虧錢列會自動標紅色','毛利%：僅計食材成本。淨利%：另含人事、店租、水電與雜支。虧損項目以橘紅字標示。'],['找不到對應配方的品項用「售價 35% 食材成本 + 60% 全成本」估算 (餐飲業平均)｜資料來自客戶訂單 + 轉售訂單','無對應配方的品項，以售價的 35% 估算食材成本、60% 估算全成本（餐飲業平均）。資料來源為客戶訂單與轉售訂單。'],
+  ['淨利率 ↑ (虧錢的最前)','淨利率由低至高'],['淨利率 ↓ (賺錢的最前)','淨利率由高至低'],['單位淨利 ↓','單位淨利由高至低'],['全成本 ↓','全成本由高至低'],['虧錢!','虧損'],['虧錢','虧損'],['賺錢','獲利'],['高利客戶','高毛利客戶'],['利薄','低毛利'],['只看已設售價','僅顯示已設售價'],['才能算出全成本毛利','始能計算全成本毛利'],['前往設定 →','前往設定'],
+  ['只算本月','僅計本月'],['第 1 個月只用本月、第 2 個月用 2 月平均、3 月後用 3 月平均(自動 Fallback)','第 1 個月採本月金額，第 2 個月採 2 個月平均，第 3 個月起採 3 個月平均'],['系統用','系統採'],['此處只記錄','此處僅記錄'],['(交大店/台積電店自負人事/店租/水電)','（人事、店租與水電由加盟店自行負擔）'],['— 未填寫 —','未填寫'],['(未稅或含稅都可,只要一致即可)','（未稅或含稅均可，各月須一致）'],['如:5月人事漲薪、暑假水電多','例：5 月調薪、夏季水電增加'],['全部金額都是 0,確定儲存?','全部金額均為 0，確定儲存？'],
+  ['此為本機帳號管理（localStorage），適用於單機操作。多裝置同步請使用雲端同步功能','此處僅管理本機帳號。如需多裝置同步，請使用雲端同步功能'],['新增食材後記得回來標記過敏原','新增食材後須標記過敏原'],['合約到期未續約時記得更新狀態','合約到期未續約時，須更新狀態'],['每天上班第一件事查看警示中心','每日開工前查看警示中心'],['或檢討是否有更便宜供應商','或評估其他供應商'],['需立刻檢討','須立即檢討'],['找出問題','確認問題'],['即時應對','即時處理'],['目前無任何警示,一切正常!','目前無警示'],['預算 vs 實際','預算與實際'],['實際金額 vs 預算','實際金額與預算'],['銷售資料 vs 進貨成本','銷售資料與進貨成本'],['品項成本排行 TOP 10','品項成本排行（前 10 名）'],['項佔總成本','項占總成本'],['這 ','此 '],
+  ['主要備份已改為','主要備份方式為'],['OneDrive 連續 7 天都有新備份後,會移除這項功能','OneDrive 連續 7 天備份正常後，將移除此功能'],['在那之前請保持啟用','移除前請保持啟用'],['建議定期清理以提升效能與資料整潔度','建議定期清理'],['依你習慣的單位呈現','依慣用單位顯示'],['此裝置無法做 OneDrive 備份，請用電腦的 Chrome 或 Edge','此裝置不支援 OneDrive 備份，請使用電腦版 Chrome 或 Edge'],['資料可能寫不進去，請務必設定資料夾備份','資料可能無法寫入，請設定資料夾備份'],['每天第一次開系統會自動備份，之後每 30 分鐘更新當天那一份','每日首次開啟系統時自動備份，其後每 30 分鐘更新當日備份檔'],['瀏覽器重開後可能要再同意一次，畫面下方會提醒；沒有按就不會備份','重新開啟瀏覽器後，可能須再次同意寫入，畫面下方將顯示提醒；未同意前不會備份'],['瀏覽器需要你重新同意，請按「立即備份」','瀏覽器需要重新同意寫入，請按「立即備份」'],['這台電腦尚未設定','此電腦尚未設定'],['食材資料是 0 筆，已停止備份，以免蓋掉舊備份','食材資料為 0 筆，已停止備份，以免覆蓋舊備份'],['尚未讀到雲端的最新資料，請確認網路後重新整理','尚未取得雲端最新資料，請確認網路連線後重新整理'],['已讀回核對','核對無誤'],
+  ['系統每日自動備份到 localStorage，保留最近 7 天','系統每日自動備份於此瀏覽器，保留最近 7 天'],['無需雲端伺服器：將資料複製到剪貼簿 → 到另一台電腦貼上匯入，即可同步所有資料','將資料複製到剪貼簿後，於另一台電腦貼上匯入，即可同步全部資料'],['等同萬用鑰匙，請當作密碼保管、勿外流','請比照密碼妥善保管，切勿外流'],['出廠救援碼，該值曾寫在網頁原始碼中，任何人都可能知道','預設救援碼，該值可能已外流'],['在此新增或刪除下拉選單選項','以下可新增或刪除下拉選單選項'],['輸入新選項','新增選項'],
+  ['損耗沒有登錄','損耗未登錄'],['兩者換算不過去','兩者無法換算'],['直接相減會讓庫存差很多倍，所以先擋下來','若直接扣減將導致庫存錯誤，因此未予登錄'],['你填的損耗單位是','填寫的損耗單位為'],['的庫存單位是','的庫存單位為'],['請把損耗單位改成','請將損耗單位改為'],['或到「','或至「'],['請先填損耗量','請填寫損耗量'],['(選填)','（選填）'],['要以餘額 ','是否以餘額 '],['另開一筆處理','另行登錄'],['(影響最小),逐項','（影響最小）開始，逐項'],['從食材庫開始','先由食材庫'],['清理前先 設定 → 雲端 → 匯出 JSON 備份','清理前請先匯出備份'],['記得備份雲端','請備份至雲端'],['需要在「','須於「'],['有訂單記錄','有訂單紀錄'],['(除非有備份)','（有備份者除外）'],['請務必先備份再清理','清理前請先備份'],['最簡單・免費10000次/月','免費 10,000 次／月'],['免費 500MB・即時同步・最推薦','免費 500 MB，即時同步'],['Google 免費方案・設定簡單','Google 免費方案'],['取名如','名稱例如'],['⭕ 未啟用','未啟用'],['貨品到達時','到貨時'],['(重要!)',''],
+  ['這個動作只會減少','此操作僅減少'],['食材庫存是在「🏭 生產扣料」那邊扣的，兩邊都扣會變成扣兩次','食材庫存於「生產扣料」時扣減，請勿重複扣減'],['找不到對應的應付帳款，金額沒有調整','查無對應的應付帳款，金額未調整'],['請自行到','請至'],['這張訂單','此訂單'],['這張單','此單'],['這筆','此筆'],['這個','此'],['這些','下列'],['你的','您的'],['你','您'],['還沒','尚未'],['記錄','紀錄'],['不能','無法'],['嗎?','？'],['嗎？','？']];
+  var KEEP=['操作紀錄','尚未對應','不可空白'];
+  var M={};T.forEach(function(x){M[x[1]]=x[1]});KEEP.forEach(function(x){M[x]=x});T.forEach(function(x){M[x[0]]=x[1]});
+  var RT=new RegExp(Object.keys(M).sort(function(a,b){return b.length-a.length}).map(function(x){return x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}).join('|'),'g');
+  var EM='\\u{1F000}-\\u{1FAFF}\\u{2300}-\\u{23FF}\\u{2600}-\\u{27BF}\\u{2B00}-\\u{2BFF}\\u{FE0F}\\u{200D}↩↪';
+  var RE=new RegExp('['+EM+']','u'),RG=new RegExp('['+EM+']+ ?','gu');
+  var C1=new Map(),CB=new Map(),CF=new Map();
+  function memo(m,k,f){if(m.has(k))return m.get(k);if(m.size>20000)m.clear();var v=f();m.set(k,v);return v}
+  function N(t){if(!/[^\x00-\x7f]|NT\$/.test(t))return t;return t.length>200?N0(t):memo(C1,t,function(){return N0(t)})}
+  function N0(t){
+    var o=t;t=t.replace(RT,function(m){return M[m]});
+    t=t.replace(/🏭\s*→\s*🏪\s*/gu,'');
+    if(RE.test(t))t=t.replace(RG,'').replace(RT,function(m){return M[m]});
+    t=t.replace(/([^點])點「/g,'$1點選「').replace(/^點「/,'點選「').replace(/([\u4e00-\u9fff）]):\s*/g,'$1：').replace(/([\u4e00-\u9fff）])\?/g,'$1？');
+    return t.replace(/NT\$\s?-(?=\d)/g,'-$').replace(/NT\$\s?/g,'$').replace(/([\u4e00-\u9fff）」]),(?=[\u4e00-\u9fff「（])/g,'$1，').replace(/^＋\s*/,'').replace(/^\s*[↻]\s*/,'');
+  }
+  window.hmText=N;
+  ['alert','confirm','prompt'].forEach(function(k){var f=window[k];window[k]=function(m,d){return k==='prompt'?f.call(window,N(String(m)),d===undefined?'':d):f.call(window,N(String(m)))}});
+  /* 顏色對照：將原有行內色彩換為共用色 */
+  function P(c){var m=(c||'').match(/[\d.]+/g);return m&&/^rgb/.test(c)?[+m[0],+m[1],+m[2],m[3]===undefined?1:+m[3]]:null}
+  function hue(c){var r=c[0]/255,g=c[1]/255,b=c[2]/255,x=Math.max(r,g,b),n=Math.min(r,g,b),d=x-n,h=0,l=(x+n)/2;if(d)h=x===r?((g-b)/d+6)%6:x===g?(b-r)/d+2:(r-g)/d+4;return{h:h*60,s:d?d/(1-Math.abs(2*l-1)):0,l:l,d:d}}
+  var OWN={};'#f1efe8 #e6e3d8 #ffe7a6 #3b3e45 #a63a12 #24252a #5f5a4e #2b5a34 #24505f #8a8577 #f1f0ec #c3c2bd #ffc9b3 #eae7dc'.split(' ').forEach(function(x){OWN['rgb('+[1,3,5].map(function(i){return parseInt(x.slice(i,i+2),16)}).join(', ')+')']=x});
+  function bgOf(v){return memo(CB,v,function(){return bg0(v)})}
+  function fgOf(v,k){return memo(CF,k+v,function(){return fg0(v,k)})}
+  function bg0(v){var c=P(v);if(!c||OWN[v]||c[3]<.3)return null;var q=hue(c);
+    if(v==='rgb(156, 163, 175)')return'#8a8577';if(q.l>.72){if(q.d<.05)return q.l>.975?'#f1efe8':'#eae7dc';if(q.h>=30&&q.h<=70)return'#ffe7a6';return'#e6e3d8'}
+    if((q.h<20||q.h>340)&&q.d>.25)return'#a63a12';return'#3b3e45'}
+  function fg0(v,ctx){var c=P(v);if(!c)return null;var q=hue(c),o=OWN[v];
+    if(ctx==='d'){if(o==='#f1f0ec'||o==='#c3c2bd'||o==='#ffc9b3')return null;if(q.d>.25&&(q.h<20||q.h>340))return'#ffc9b3';return q.d<.1&&q.l<.75&&q.l>.35?'#c3c2bd':'#f1f0ec'}
+    if(o&&!/#f1f0ec|#c3c2bd|#ffc9b3|#f1efe8|#e6e3d8|#ffe7a6|#eae7dc/.test(o))return null;
+    if(q.d<.12)return q.l>.25&&q.l<.9?'#5f5a4e':'#24252a';
+    if(q.h<22||q.h>335)return'#a63a12';if(q.h<75)return'#24252a';if(q.h<=175)return'#2b5a34';return'#24505f'}
+  var PAPER='.card,.metric,.tip,.sop-tip,.sop-warn,.warn-box,.sop-body,.ss-list,.hm-lcd,#login-overlay>div,#modal-ov>div';
+  function ctx(e){for(;e&&e!==document.body;e=e.parentElement){if(e.tagName==='BUTTON')return'b';var b=e.style&&e.style.backgroundColor;if(OWN[b])return/#3b3e45|#a63a12|#24252a/.test(OWN[b])?'d':'l';if(e.matches(PAPER))return'l'}return'd'}
+  function paint(e,inn){var s=e.style;if(!s||!e.hasAttribute('style')||!s.cssText||!inn&&e.closest('#topbar,#hm-bottom,svg,#label-preview,#lb-preview,#order-section'))return;
+    var b=s.backgroundColor,n;if(/gradient/.test(s.backgroundImage)){var g=s.backgroundImage.match(/rgba?\([^)]+\)/);s.backgroundImage='none';n=bgOf(g&&g[0]);s.backgroundColor=n||'#f1efe8'}
+    else if(b&&(n=bgOf(b)))s.backgroundColor=e.tagName==='TR'&&state.page==='order'?'#ffe7a6':n;
+    if(e.tagName!=='BUTTON'){var k=ctx(e),f=s.color;if(k!=='b'){if(f&&(n=fgOf(f,k)))s.color=n;else if(!f&&s.backgroundColor&&OWN[s.backgroundColor])s.color=k==='d'?'#f1f0ec':'#24252a'}}
+    ['borderTopColor','borderRightColor','borderBottomColor','borderLeftColor'].forEach(function(p){var c=P(s[p]);if(c&&s[p]!=='rgb(201, 196, 180)'&&s[p]!=='rgb(138, 133, 119)'&&s[p]!=='rgb(166, 58, 18)'){var q=hue(c);s[p]=q.d>.3&&(q.h<20||q.h>340)&&q.l<.6?'#a63a12':q.l<.5?'#8a8577':'#c9c4b4'}});
+    if(/3px|4px/.test(s.borderLeftWidth)&&/^(DIV|TD)$/.test(e.tagName))s.borderLeftWidth='0px';
+    var z=s.fontSize;if(z&&z.indexOf('var')<0){var px=/rem$/.test(z)?parseFloat(z)*17:/px$/.test(z)?parseFloat(z):99;if(px<16)s.fontSize='var(--fs)'}
+  }
+  var ICON={openStockAdj:'調整庫存',siAdj:'調整庫存',showSubstitutes:'替代食材',closeModal:'關閉'};
+  function day(t){var d=new Date(+t.slice(0,4),t.slice(5,7)-1,+t.slice(8,10));return isNaN(d)?t:(d.getFullYear()===new Date().getFullYear()?'':d.getFullYear()+'/')+(d.getMonth()+1)+'/'+d.getDate()+' 週'+'日一二三四五六'[d.getDay()]}
+  function hint(v,a){v=N(v);return a==='placeholder'?v.replace(/(\.\.\.|…)$/,''):v}
+  function skip(p){return!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName)||(p.closest&&p.closest('svg,#label-preview,#lb-preview,#order-section'))}
+  /* inn：父層已檢查過排除範圍，僅須檢查元素本身 */
+  function self(e){return/^(SCRIPT|STYLE|TEXTAREA|svg)$/.test(e.tagName)||/^(label-preview|lb-preview|order-section)$/.test(e.id)}
+  function fix(n,inn){
+    if(n.nodeType===3){var p=n.parentNode;if(!inn&&skip(p))return;var v=n.nodeValue,x=N(v);if(PAGES.test(state.page)&&/^\s*\d{4}-\d\d-\d\d(\s*~\s*\d{4}-\d\d-\d\d)?\s*$/.test(v)&&p.closest('#cost-content td'))x=v.trim().replace(/\d{4}-\d\d-\d\d/g,day);else if(state.page==='alert-center'&&/\d{4}-\d\d-\d\d(?!\d|T)/.test(v)&&p.closest('#cost-content'))x=x.replace(/\d{4}-\d\d-\d\d(?!\d|T)/g,day);else if(!/^(OPTION|BUTTON)$/.test(p.tagName)&&/\d{4}-\d\d-\d\d(?!\d|T)/.test(v)&&p.closest('#modal-ov'))x=x.replace(/\d{4}-\d\d-\d\d(?!\d|T)/g,day);if(MON.test(state.page)&&/\d{4}-\d\d(?!\d|-)|^0\d月$/.test(v)&&p.closest('.card-title,td,.modal-title,#modal-ov .tbl,#cost-content .card,#modal-ov'))x=x.replace(/^0(\d)月$/,'$1月').replace(/(^|[^\d-])(\d{4})-(0[1-9]|1[0-2])(?![\d-])/g,function(m,a,y,n){return a+y+' 年 '+ +n+' 月'});if(p.tagName==='LABEL')x=x.replace(/\s*▼$/,'');if(x===v)return;
+      if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.value);/* 保留原值，避免寫入內容改變 */
+      if(p.id==='ver-upd-x')x='稍後';else if(!x.trim()&&v.trim()){var b=p.closest('button');if(b&&!b.textContent.replace(v,'').trim()){var f=((b.getAttribute('onclick')||'').match(/(\w+)\(/)||[])[1];x=ICON[f]||N(b.title||'').split(/[（(]/)[0]||(/[✕✖×🗑]/u.test(v)?'刪除':x)}}
+      n.nodeValue=x;return}
+    if(n.nodeType!==1||(inn?self(n):skip(n)))return;
+    ['title','placeholder'].forEach(function(a){if(n.hasAttribute(a)){var v=n.getAttribute(a),x=hint(v,a);if(x!==v)n.setAttribute(a,x)}});
+    var ot=/^(topbar|hm-bottom)$/.test(n.id);if(!inn||inn===1&&!ot)paint(n,inn===1);for(var c=n.firstChild,q;c;c=q){q=c.nextSibling;fix(c,ot||inn===2||!inn&&n.closest('#topbar,#hm-bottom')?2:1)}
+  }
+  var $=function(s,r){return(r||document).querySelector(s)},$$=function(s,r){return[].slice.call((r||document).querySelectorAll(s))};
+  function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h)e.innerHTML=h;return e}
+  var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return'&#'+c.charCodeAt(0)+';'})};
+  var pad=function(n){return('0'+n).slice(-2)};
+  function when(){var d=new Date();return{d:(d.getMonth()+1)+'/'+d.getDate()+' 週'+'日一二三四五六'[d.getDay()],t:pad(d.getHours())+':'+pad(d.getMinutes()),k:d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}}
+
+  /* 頁首與分組選單：沿用原按鈕，權限沿用原按鈕的顯示狀態；分組只用排列順序，不改變已儲存的自訂順序 */
+  var G=[['每日作業','dash po buy order batch'],['庫存與生產','ing recipe prod label store-inv transfer count'],['銷售','menu sales customer internal wo'],['帳務','ar ap tax rtn cost-analysis kitchen-cost profit budget'],['管理','waste allergen qc trace schedule equip asset'],['設定','sup contract alert-center users cloud ref']].map(function(g){return[g[0],g[1].split(' ')]});
+  var open={},view='g';try{view=localStorage.getItem('hm_ui_navview')||'g'}catch(e){}
+  function head(){var l=$('.logo');if(l&&!$('.hm-sys',l)){var s=$$('span',l);s[1].innerHTML='好洺餐飲<span class="hm-sys">　生產管理系統</span>';s[s.length-1].classList.add('hm-ver');if(window.hmSeed)l.appendChild(el('span','hm-tag','測試版'));
+      var b=el('button','','工具');b.id='hm-tools';b.type='button';b.setAttribute('aria-expanded','false');b.onclick=function(){b.setAttribute('aria-expanded',document.body.classList.toggle('hm-tools'))};l.parentNode.insertBefore(b,l.nextSibling)}
+    var cb=$('#cloud-backup-btn');if(cb)cb.classList.toggle('hm-nobak',/未備份/.test(cb.textContent));
+    ['undo-btn','redo-btn'].forEach(function(i){var b=$('#'+i);if(b)b.classList.toggle('hm-off',+b.style.opacity<1&&b.style.opacity!=='')})}
+  function nav(){var nb=$('#nav-bar');if(!nb)return;var edit=window._navEditMode,g=view==='g'&&!edit;nb.classList.toggle('hm-g',g);
+    if(!$('.hm-view',nb)){var v=el('div','hm-view');[['g','分組'],['c','自訂順序']].forEach(function(x){var b=el('button','',x[1]);b.type='button';b.dataset.v=x[0];b.onclick=function(){view=x[0];try{localStorage.setItem('hm_ui_navview',view)}catch(e){}nav()};v.appendChild(b)});nb.insertBefore(v,nb.firstChild)}
+    $$('.hm-view button',nb).forEach(function(b){b.setAttribute('aria-pressed',String((b.dataset.v==='g')===g))});
+    G.forEach(function(x,i){var h=$('.hm-gh[data-g="'+i+'"]',nb);if(!h){h=el('button','hm-gh',x[0]);h.type='button';h.dataset.g=i;h.onclick=function(){open[i]=h.getAttribute('aria-expanded')!=='true';nav()};nb.appendChild(h)}
+      var act=false,n=0;x[1].forEach(function(k){var b=$('.nav-btn[data-cp="'+k+'"]',nb);if(b){if(b.classList.contains('active'))act=true;if(b.style.display!=='none')n++}});
+      var o=open[i]===undefined?(act||i===0):open[i];h.style.order=g?i*100+1:'';h.style.display=n?'':'none';h.setAttribute('aria-expanded',String(o));
+      x[1].forEach(function(k,j){var b=$('.nav-btn[data-cp="'+k+'"]',nb);if(b){b.style.order=g?i*100+2+j:'';b.classList.toggle('hm-shut',!o)}})})}
+  /* 手機底部選單 */
+  var B=[['dash','首頁'],['ing','庫存'],['prod','生產'],['internal','轉售'],['schedule','排程'],['customer','客戶'],['order','叫貨'],['label','標籤']];
+  function bottom(){var n=$('#hm-bottom');if(!n){n=el('nav');n.id='hm-bottom';n.setAttribute('aria-label','主要功能');document.body.appendChild(n)}
+    var a=$('.nav-btn.active'),k=a&&a.dataset.cp,l=B.filter(function(x){var b=$('.nav-btn[data-cp="'+x[0]+'"]');return b&&b.style.display!=='none'}).slice(0,4);
+    var h=l.map(function(x){return'<button type="button" data-k="'+x[0]+'"'+(k===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+'</button>'}).join('')+'<button type="button" data-k="more"'+(l.some(function(x){return x[0]===k})?'':' class="on"')+'>全部功能</button>';
+    if(document.body.classList.contains('hm-more'))h=h.replace(/ class="on"( aria-current="page")?/g,'').replace('data-k="more"','data-k="more" class="on"');if(n._h!==h){n._h=h;n.innerHTML=h}n.style.display=$('#login-overlay')?'none':''}
+
+  /* 螢幕：每頁最上方的目前狀態（只讀取既有資料） */
+  function status(pg){var S=state,w=when(),L=[],I=S.ings||[],A=function(n,t,c){if(n)L.push([t,c||''])};
+    var low=I.filter(function(i){return i.stock>0&&i.stock<=i.safety}).length,out=I.filter(function(i){return i.stock<=0}).length;
+    if(pg==='dash'){var ex=(S.batchList||[]).filter(function(b){if(b.status==='已用完'||!b.expiryDate)return 0;var d=Math.ceil((new Date(b.expiryDate)-new Date(w.k))/864e5);return d>=0&&d<=3}).length,po=(S.poList||[]).filter(function(p){return p.status==='申請中'}).length,co=(S.custOrders||[]).filter(function(o){return(o.status||'pending')==='pending'}).length;
+      A(out,'缺貨 '+out+' 項','bad');A(low,'低庫存 '+low+' 項');A(ex,'3 天內到期 '+ex+' 批');A(po,'待核准採購 '+po+' 筆');A(co,'待審核訂單 '+co+' 筆');return['經營儀表板',L.length?L.length+' 類事項待處理':'目前無待處理事項',L]}
+    if(pg==='ing'){A(out,'缺貨 '+out+' 項','bad');A(low,'低庫存 '+low+' 項');return['食材庫存　共 '+I.length+' 項',!I.length?'尚無食材資料':out+low?'須補貨 '+(out+low)+' 項':'庫存均充足',L]}
+    if(pg==='recipe'){var R=S.recipes||[],m=(window.analyzeMissingIngs?window.analyzeMissingIngs():[]).length;A(m,'未建檔食材 '+m+' 種','bad');return['配方卡',R.length?'配方 '+R.length+' 份':'尚無配方資料',L]}
+    if(pg==='prod'){var g=(S.prodLog||[]),d=g.filter(function(x){return x.date===w.k}).length;return['生產扣料　共 '+g.length+' 筆',d?'今日已登錄 '+d+' 筆':'今日尚無生產紀錄',L]}
+    if(pg==='schedule'){var q=(S.prodSchedule||[]).filter(function(x){return x.date===w.k&&x.status!=='已取消'}),t=q.filter(function(x){return x.status!=='已完成'}).length;return['生產排程　今日 '+q.length+' 筆',!q.length?'今日尚無排程':t?'今日待完成 '+t+' 筆':'今日排程均已完成',L]}
+    if(pg==='internal'){var on=S.meta&&S.meta.resaleLinkStock,mo=(S.internalOrders||[]).filter(function(o){return o.date&&o.date.slice(0,7)===w.k.slice(0,7)&&o.status!=='已取消'}).length;L.push(['庫存連動'+(on?'已開啟':'未開啟'),on?'ok':'']);return['內部轉售',mo?'本月出貨 '+mo+' 單':'本月尚無出貨',L]}
+    if(pg==='sup'){var n=(S.sups||[]).length;return['供應商',n?'供應商 '+n+' 家':'尚無供應商資料',L]}
+    if(pg==='customer'){var p=(S.custOrders||[]).filter(function(o){return(o.status||'pending')==='pending'}).length;return['客戶　共 '+(S.customers||[]).length+' 家',p?'待審核訂單 '+p+' 筆':'目前無待審核訂單',L]}
+    var day0=new Date(w.k),ym=w.k.slice(0,7);
+    if(pg==='po'){var l=S.poList||[],c=function(t){return l.filter(function(p){return p.status===t}).length},a=c('申請中'),o=c('已下單'),k=c('已核准');A(k,'已核准待下單 '+k+' 筆');A(o,'已下單待收貨 '+o+' 筆','ok');return['採購單　共 '+l.length+' 筆',a?'待核准 '+a+' 筆':'目前無待核准採購單',L]}
+    if(pg==='buy'){var n=(S.buyLog||[]).filter(function(b){return b.date&&b.date.slice(0,7)===ym}).length;return['進貨紀錄　共 '+(S.buyLog||[]).length+' 筆',n?'本月進貨 '+n+' 筆':'本月尚無進貨',L]}
+    if(pg==='order'){var f=Object.keys((S._orderDraft||{})[S._orderTab]||{}).length,d=(S.orderLog||[]).filter(function(o){return o.status==='草稿'}).length;A(d,'待出貨 '+d+' 張');return['叫貨與出貨',f?'已填寫 '+f+' 項，尚未儲存':'尚未填寫數量',L]}
+    if(pg==='batch'){var e=0,x=0,l=S.batchList||[];l.forEach(function(b){if(b.status==='已用完'||!b.expiryDate)return;var d=Math.round((new Date(b.expiryDate)-day0)/864e5);if(d<0)x++;else if(d<=7)e++});A(x,'已過期 '+x+' 批','bad');A(e,'7 天內到期 '+e+' 批');return['批號與效期　共 '+l.length+' 批',!l.length?'尚無批次紀錄':x+e?'須處理 '+(x+e)+' 批':'效期均正常',L]}
+    if(pg==='label')return['標籤列印','請選擇標籤類型',L];
+    if(pg==='store-inv'){var l=S.storeInv||[],lo=l.filter(function(i){return i.stock>0&&i.stock<=i.safety}).length,ou=l.filter(function(i){return i.stock<=0}).length;A(ou,'缺貨 '+ou+' 項','bad');A(lo,'低庫存 '+lo+' 項');return['門市庫存　共 '+l.length+' 項',!l.length?'尚無門市庫存資料':lo+ou?'須補貨 '+(lo+ou)+' 項':'庫存均充足',L]}
+    if(pg==='transfer'){var l=S.transfers||[],n=l.filter(function(t){return t.status==='待確認'}).length;return['門市調撥　共 '+l.length+' 筆',n?'待確認 '+n+' 筆':'目前無待確認調撥',L]}
+    if(pg==='count'){var l=S.countList||[],c=function(t){return l.filter(function(p){return p.status===t}).length},a=c('待核准'),b=c('盤點中');A(b,'盤點中 '+b+' 筆');return['盤點　共 '+l.length+' 筆',a?'待核准 '+a+' 筆':'目前無待核准盤點',L]}
+    if(pg==='menu'){var l=(S.menu||[]).filter(function(m){return m.storeId===S._menuStoreFilter&&(m.version||'v1')===S._menuVersionFilter&&m.status!=='archived'}),n=window.menuCostInfo?l.filter(function(m){return!window.menuCostInfo(m).trusted}).length:0;A(n,'成本資料不完整 '+n+' 項','bad');return['菜單成本',l.length?'菜品 '+l.length+' 項':'此門市與版本尚無菜品',L]}
+    if(pg==='sales'){var l=S.salesData||[],n=l.filter(function(s){return s.date&&s.date.slice(0,7)===ym}).length,t=l.filter(function(s){return s.date===w.k}).length;A(t,'今日 '+t+' 筆','ok');return['銷售資料　共 '+l.length+' 筆',n?'本月銷售 '+n+' 筆':'本月尚無銷售資料',L]}
+    if(pg==='wo'){var l=S.workOrders||[],c=function(t){return l.filter(function(p){return p.status===t}).length};[['待領料',''],['已領料',''],['生產中','']].forEach(function(x){var n=c(x[0]);A(n,x[0]+' '+n+' 張',x[1])});var n=l.length-c('已完成');return['生產工單　共 '+l.length+' 張',n?'未完成 '+n+' 張':'目前無未完成工單',L]}
+    var has=function(l,f){return(l||[]).filter(f).length},ymd=w.k;
+    if(pg==='ar'||pg==='ap'){var l=pg==='ar'?S.arList:S.apList,dn=pg==='ar'?'已收款':'已付款',n=has(l,function(a){return a.status!==dn}),o=has(l,function(a){return a.status!==dn&&a.dueDate&&a.dueDate<ymd});A(o,'逾期 '+o+' 筆','bad');return[(pg==='ar'?'應收':'應付')+'帳款　共 '+(l||[]).length+' 筆',n?(pg==='ar'?'待收款 ':'待付款 ')+n+' 筆':'目前無待處理帳款',L]}
+    if(pg==='tax'){var n=has(S.buyLog,function(b){return b.date&&b.date.slice(0,7)===ym});return['稅務管理',n?'本月進貨 '+n+' 筆':'本月尚無進貨',L]}
+    if(pg==='rtn'){var n=has(S.returnList,function(x){return x.status!=='已退貨'});return['進貨退貨　共 '+(S.returnList||[]).length+' 筆',n?'待完成退貨 '+n+' 筆':'目前無待完成退貨',L]}
+    if(pg==='cost-analysis'){var t=(S.buyLog||[]).reduce(function(a,b){return a+(b.date&&b.date.slice(0,7)===ym?+b.total||0:0)},0);return['成本分析','本月進貨 $'+Math.round(t).toLocaleString('en-US'),L]}
+    if(pg==='kitchen-cost'){return['中央廚房成本',(S.kitchenCosts||{})[ym]?'本月成本已填寫':'本月成本尚未填寫',L]}
+    if(pg==='profit')return['毛利分析',(S.recipes||[]).length?'配方 '+S.recipes.length+' 份':'尚無配方資料',L];
+    if(pg==='budget')return['預算與關鍵指標',(S.budget||{})[ym]?'本月預算已設定':'本月預算尚未設定',L];
+    if(pg==='waste'){var l=(S.waste||[]).filter(function(x){return x.date&&x.date.slice(0,7)===ym}),a=has(l,function(x){return x.type==='abnormal'});A(a,'異常報廢 '+a+' 筆','bad');return['損耗管理　共 '+(S.waste||[]).length+' 筆',l.length?'本月損耗 '+l.length+' 筆':'本月尚無損耗紀錄',L]}
+    if(pg==='allergen'){var n=Math.max(0,I.length-Object.keys(S.allergenDB||{}).length);return['過敏原標示　食材 '+I.length+' 項',n?'尚未標記 '+n+' 項':'均已標記',L]}
+    if(pg==='qc'){var n=has(S.qcRecords,function(q){return q.result==='不合格'}),h=has(S.haccpLogs,function(q){return q.result!=='符合'});A(h,'HACCP 偏離 '+h+' 筆','bad');return['品質管理　檢驗 '+(S.qcRecords||[]).length+' 筆',!(S.qcRecords||[]).length?'尚無檢驗紀錄':n?'不合格 '+n+' 筆':'檢驗均合格',L]}
+    if(pg==='trace')return['產品履歷追溯','請選擇追溯方式',L];
+    if(pg==='equip'){var l=S.equipment||[],o=has(l,function(e){return e.nextMaint&&e.nextMaint<ymd}),d=has(l,function(e){var q=(new Date(e.nextMaint)-new Date())/864e5;return e.nextMaint&&q>=0&&q<=7});A(d,'7 天內須保養 '+d+' 台');return['設備保養　共 '+l.length+' 台',!l.length?'尚無設備資料':o?'逾期未保養 '+o+' 台':'保養均未逾期',L]}
+    if(pg==='asset'){var l=S.assets||[],n=has(l,function(a){return a.status==='使用中'});return['固定資產　共 '+l.length+' 項',l.length?'使用中 '+n+' 項':'尚無資產資料',L]}
+    if(pg==='contract'){var l=S.contracts||[],lim=new Date(Date.now()+30*864e5),k=lim.getFullYear()+'-'+pad(lim.getMonth()+1)+'-'+pad(lim.getDate()),n=has(l,function(c){return c.status==='有效'&&c.endDate&&c.endDate<=k}),x=has(l,function(c){return c.status==='已到期'});A(x,'已到期 '+x+' 份','bad');return['合約與報價單　共 '+l.length+' 份',n?'即將到期 '+n+' 份':'目前無即將到期合約',L]}
+    if(pg==='alert-center'){var l=Object.keys(S._alertHistory||{}).map(function(k){return S._alertHistory[k]}).filter(function(h){return!h.resolvedAt}),n=has(l,function(h){return h.level==='danger'});A(n,'緊急 '+n+' 項','bad');return['警示中心',l.length?'待處理 '+l.length+' 項':'目前無警示',L]}
+    if(pg==='users'){var n=has(S.users,function(u){return u.active});return['帳號管理　共 '+(S.users||[]).length+' 個','啟用中 '+n+' 個',L]}
+    if(pg==='cloud')return['雲端同步設定',(S.cloudConfig||{}).enabled?'雲端同步已啟用':'雲端同步未啟用',L];
+    if(pg==='ref'){var b=window.obWarn?window.obWarn():'';return['系統設定　版本 '+esc(window.SYSTEM_VERSION||''),b?'備份尚未完成':'備份正常',L]}
+    return null}
+  function cloud(){if(window._isDemoMode||!state.currentUser||!(state.cloudConfig||{}).enabled)return'';if(window._cloudLoadOk)return'';return window._cloudLoaded||window._fbAuthOk===false?'資料載入失敗':'資料載入中'}
+  function lcd(){var sec=$('#cost-section'),box=$('#hm-lcd');if(!sec)return;if(!box){box=el('div');box.id='hm-lcd';sec.insertBefore(box,sec.firstChild)}
+    var h='';try{if(state.currentUser){var s=status(state.page),c=cloud(),w=when();if(s){h='<section class="hm-lcd"><div><div>'+w.d+'　'+esc(s[0])+'</div><div class="st" role="status">'+(c||s[1])+'</div>'+(c==='資料載入失敗'?'<div>請檢查網路連線後重新整理頁面。下方為本機暫存資料。</div>':c?'':'<div class="leds">'+s[2].map(function(x){return'<span><i class="led '+x[1]+'"></i>'+x[0]+'</span>'}).join('')+'</div>')+'</div>'+(state.page==='dash'||(state.page==='schedule'&&innerWidth>700)?hmSegs(w.t,'現在時間 '+w.t):'')+'</section>'}}}catch(e){}
+    if(box._h!==h){box._h=h;box.innerHTML=h}}
+  /* 主要按鈕、分頁切換、表格標題 */
+  var TAB=/^(清單|日曆|客戶資料|訂單管理|對帳單|發票紀錄|退貨管理|銷售分析)$/,PAGES=/^(dash|ing|recipe|prod|schedule|internal|sup|customer|po|buy|order|batch|label|store-inv|transfer|count|menu|sales|wo|ar|ap|tax|rtn|cost-analysis|kitchen-cost|profit|budget|waste|allergen|qc|trace|equip|asset|contract|alert-center|users|cloud|ref)$/,MON=/^(tax|cost-analysis|kitchen-cost|profit|budget|waste)$/,TAB3={profit:/^(配方毛利|客戶毛利|月度趨勢)$/,'alert-center':/^(進行中|已處理)/,waste:/^(全部|正常|異常|員工餐|廠商退貨)$/},poBar=null,poSel='';
+  function asBtn(d){if(d._hmb)return;d._hmb=1;d.tabIndex=0;d.setAttribute('role','button');d.addEventListener('keydown',function(e){if(e.target===d&&(e.key==='Enter'||e.key===' ')){e.preventDefault();d.click()}})}
+  function shape(){var c=$('#cost-content');if(!c)return;
+    var main=0;$$('.btn',c).forEach(function(b){var t=b.textContent.trim(),pri=(b.classList.contains('btn-primary')||b.classList.contains('btn-pri'))&&!/^(開啟|關閉)連動$/.test(t)||t==='建立出貨單';
+      if(/^(schedule|customer)$/.test(state.page)&&TAB.test(t)&&!b.closest('.card')){var w=b.parentNode;if(!w.classList.contains('hm-seg')){var g=el('div','hm-seg');w.insertBefore(g,b);$$(':scope>.btn',w).forEach(function(x){if(TAB.test(x.textContent.trim()))g.appendChild(x)})}b.classList.toggle('hm-on',pri);b.setAttribute('aria-pressed',String(pri));return}
+      var T3=TAB3[state.page];if(T3&&T3.test(t)&&!b.closest('.card')){var w=b.parentNode;if(!w.classList.contains('hm-seg')){var g=el('div','hm-seg hm-seg3');w.insertBefore(g,b);$$(':scope>.btn',w).forEach(function(x){if(T3.test(x.textContent.trim()))g.appendChild(x)})}b.classList.toggle('hm-on',pri);b.setAttribute('aria-pressed',String(pri));return}
+      if(state.page==='ref')pri=pri&&t==='儲存公司設定';
+      var pick=pri&&/[(（]\d+[)）]$|[▲▼]$/.test(t);b.classList.toggle('hm-pick',pick);b.classList.toggle('hm-main',pri&&!pick&&!b.closest('.tbl')&&!main++);b.classList.toggle('hm-del',/^(刪除|作廢|退回|駁回|取消訂單|取消)$/.test(t)&&!!b.closest('.card'))});
+    if(state.page==='order'){var tb=$$('div[style*="cursor: pointer"]',c).filter(function(d){return d.onclick&&!d.closest('.card,.sop-box')});tb.forEach(function(d){d.parentNode.classList.add('hm-seg','hm-tabs');d.classList.add('hm-tab');asBtn(d);var on=d.style.fontWeight==='700';d.classList.toggle('hm-on',on);d.setAttribute('aria-pressed',String(on))})}
+    c.dataset.pg=state.page;
+    if(state.page==='trace'||state.page==='cloud')$$('.card div[onclick]',c).forEach(function(d){d.classList.add('hm-tile2');asBtn(d)});
+    if(state.page==='alert-center')$$('.card>div',c).forEach(function(d){if(d.style.cursor==='pointer'&&!d.classList.contains('hm-alert')){d.classList.add('hm-alert',d.style.borderLeftColor==='rgb(166, 58, 18)'?'hm-bad':/255, 231, 166/.test(d.style.backgroundColor)?'hm-warn':'hm-info');asBtn(d)}});
+    if(state.page==='ref')$$('.grid2 .card button',c).forEach(function(b){if(b.textContent.trim()==='刪除'&&!b.classList.contains('btn')){b.classList.add('hm-chipdel');b.parentNode.classList.add('hm-chip');b.setAttribute('aria-label','刪除 '+b.parentNode.firstChild.nodeValue)}});
+    $$('.ing-tax-row').forEach(asBtn);
+    if(state.page==='label')$$('.card',c).forEach(function(d){if(d.style.cursor==='pointer'){d.classList.add('hm-tile');asBtn(d)}});
+    if(state.page==='po'){var fb=$$('[onclick^=filterPO]',c);if(fb.length){if(poBar!==fb[0]){poBar=fb[0];poSel='全部';fb[0].parentNode.classList.add('hm-seg');fb.forEach(function(b){b.addEventListener('click',function(){poSel=b.textContent.trim();shape()})})}fb.forEach(function(b){var on=b.textContent.trim()===poSel;b.classList.toggle('hm-on',on);b.setAttribute('aria-pressed',String(on))})}}
+    $$('.card',c).forEach(function(x){x.classList.toggle('hm-flush',/^0(px)?$/.test(x.style.padding))});
+    $$('.tbl',c).concat($$('#modal-ov .tbl')).forEach(function(t){if(!PAGES.test(state.page)||t.closest('.sop-body'))return;var H=$$('thead th',t).map(function(x){return x.textContent.trim()});if(!H.length)return;t.classList.add('hm-rows');
+      var nm=[/名稱|配方|食材$|成品|品名|品項$|菜品$/,/門市|版本/,/^日期$/,/供應商|廠商|客戶|姓名|模組|警示內容/,/^月份$|^類別$/].reduce(function(a,r){return a>=0?a:H.findIndex(function(x){return r.test(x)})},-1);
+      $$('tbody>tr,tfoot>tr',t).forEach(function(r){if(r._hm===r.cells.length)return;r._hm=r.cells.length;var i=0;$$(':scope>td',r).forEach(function(d){var l=H[i];i+=d.colSpan;if(d.colSpan>1)return;if(l)d.setAttribute('data-l',l);else d.classList.add('hm-none');d.classList.toggle('hm-nw',/^(日期|出貨日期|狀態|倍數|產出|預計產出|庫存量|安全量|門市|負責人|電話|類別|分類|進價.*|時段)$/.test(l));d.classList.toggle('hm-name',H[nm]===l&&!!l);if(/^操作/.test(l))d.classList.add('hm-act')})})});
+    var m=$('#modal-ov');if(m&&m.style.display!=='none'){var q=$$('.btn-primary,.btn-pri,.btn-success',m).filter(function(b){var p=/[▲▼]$|[(（]\d+[)）]$/.test(b.textContent.trim());b.classList.toggle('hm-pick',p);return!p&&!b.closest('.tbl')}),last=$$('.save-btns .btn-primary,.save-btns .btn-pri',m)[0]||q[q.length-1];$$('.btn.hm-main',m).forEach(function(b){if(b!==last)b.classList.remove('hm-main')});if(last)last.classList.add('hm-main');$$('button',m).forEach(function(b){if(/^(刪除|作廢|退回|駁回)$/.test(b.textContent.trim()))b.classList.add('hm-del')})}
+    var t=$('#erp-toast');if(t)t.classList.toggle('hm-err',/140, 26, 26|166, 58, 18/.test(t.style.backgroundColor))}
+  function login(){var o=$('#login-overlay');document.body.classList.toggle('hm-login',!!o);if(!o)return;var b=o.firstElementChild;if(!b||$('.hm-paper',b))return;b.classList.add('hm-loginbox');o.style.backgroundColor='';o.classList.toggle('hm-lform',!!$('#login-user',b));if(!$('#login-user',b)){var z=el('div','hm-paper');[].slice.call(b.childNodes).forEach(function(x){z.appendChild(x)});var f=z.firstElementChild,hd=f&&[].slice.call(f.children);if(hd&&hd[0]&&!hd[0].textContent.trim())hd[0].style.display='none';b.appendChild(el('h1','','好洺餐飲'));b.appendChild(z);$$('[onclick]',z).forEach(function(x){if(x.tagName==='DIV'){x.classList.add('hm-pickrow');x.tabIndex=0;x.setAttribute('role','button');x.onkeydown=function(e){if(e.key==='Enter')x.click()}}});var g=$$('button',z);if(g.length>1)g[0].classList.add(/緊急/.test(g[0].textContent)?'hm-del':'hm-main');return}
+    var k=[].slice.call(b.children);k[0].style.display='none';var p=el('div','hm-paper');k.slice(1).forEach(function(x){p.appendChild(x)});
+    var w=when();b.appendChild(el('h1','','好洺餐飲'));b.appendChild(el('section','hm-lcd','<div><div>'+w.d+'</div><div class="st">生產管理系統</div></div>'+hmSegs(w.t,'現在時間 '+w.t)));b.appendChild(p);
+    ['user','pass'].forEach(function(x){var i=$('#login-'+x);i.parentNode.querySelector('label').htmlFor=i.id;i.autocomplete=x==='user'?'username':'current-password'});$('#login-err').setAttribute('role','alert');
+    b.appendChild(el('div','','<div class="hm-lv">版本 '+esc(window.SYSTEM_VERSION||'')+'</div>'));
+    if(window.hmSeed){var t=el('div','','測試版：使用虛構資料，不連線正式系統。<br>老闆帳號 test-boss、員工帳號 test-staff，密碼均為 test1234。<br><button type="button" onclick="hmResetTest()">還原測試資料</button>');t.id='hm-test';b.appendChild(t)}}
+  function all(){[login,head,nav,bottom,lcd,shape].forEach(function(f){try{f()}catch(e){console.warn('[外觀層]',f.name,e)}})}
+  function init(){fix(document.body);all();setInterval(lcd,10000);
+    document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#hm-bottom button'),c=document.body.classList;
+      if(b){if(b.dataset.k==='more'){c.toggle('hm-more');bottom()}else{c.remove('hm-more');goPage(b.dataset.k);scrollTo(0,0)}return}
+      if(c.contains('hm-more')&&!window._navEditMode&&!(e.target.closest&&e.target.closest('.hm-view,.hm-gh'))){c.remove('hm-more');bottom();if(e.target.closest&&e.target.closest('.nav-btn'))scrollTo(0,0)}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')document.body.classList.remove('hm-more')});
+    var q=0,ob=new MutationObserver(function(L){L.forEach(function(m){if(m.type==='characterData')fix(m.target);else if(m.type==='attributes'){if(m.attributeName==='style'){if(!skip(m.target))paint(m.target)}else if(m.attributeName!=='class'){var v=m.target.getAttribute(m.attributeName);if(v&&!skip(m.target)){var x=hint(v,m.attributeName);if(x!==v)m.target.setAttribute(m.attributeName,x)}}}else m.addedNodes.forEach(function(x){fix(x)})});ob.takeRecords();
+      if(!q){q=1;requestAnimationFrame(function(){q=0;all()})}});ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['title','placeholder','style','class']});
+  }
+  if(document.readyState!=='loading')init();else document.addEventListener('DOMContentLoaded',init);
+})();
 </script>
 </body>
 </html>
